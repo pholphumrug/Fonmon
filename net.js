@@ -16,9 +16,9 @@
   if (LOCAL) N.fake = id => F.signInWithCredential(au, F.GoogleAuthProvider.credential(JSON.stringify({ sub: id, email: id + '@example.test', email_verified: true })));
   N.logout = async () => { await N.leave(); await F.signOut(au); };
   // ---------- สถานะการเชื่อมต่อ ----------
-  let off0 = 0; F.onValue(R('.info/serverTimeOffset'), s => { off0 = s.val() || 0; });
+  let off0 = 0; const xUp = v => { const X = N.soc; if (X && v && X.ok) X.here(N.rid || ''); }; F.onValue(R('.info/serverTimeOffset'), s => { off0 = s.val() || 0; });
   N.now = () => Date.now() + off0;
-  F.onValue(R('.info/connected'), s => { const v = !!s.val(); if (v === N.up) return; N.up = v; if (!v && N.rid) { drop(); } ping('up', v); });
+  F.onValue(R('.info/connected'), s => { const v = !!s.val(); if (v === N.up) return; N.up = v; if (!v && N.rid) { drop(); } xUp(v); ping('up', v); });
   // พักการเชื่อมต่อเมื่อซ่อนหน้าไว้นาน จะได้ไม่กินที่ของคนอื่น
   let hidT = 0, slept = false; document.addEventListener('visibilitychange', () => { clearTimeout(hidT); if (document.hidden) hidT = setTimeout(async () => { slept = true; await N.leave(); F.goOffline(db); }, 24e4); else if (slept) { slept = false; F.goOnline(db); } });
   // ---------- เซฟ: อ่านเฉพาะหัวก่อน ถ้าเลขรุ่นไม่เปลี่ยนไม่ต้องโหลดตัวเซฟ ----------
@@ -46,7 +46,7 @@
   // ---------- ห้อง ----------
   let subs = [], zSub = [], zk = null, bk = null, info = '', jb = 0; const P = (a, b) => `${a}/${N.rid}/${b ?? N.k}`;
   const quiet = p => p.catch(() => { }), listen = (r, o) => { const L = []; for (const k in o) L.push(F[k](r, o[k], () => { })); return L; };
-  function drop() { subs.forEach(f => f()); zSub.forEach(f => f()); subs = []; zSub = []; zk = null; bk = null; const was = N.rid; N.rid = null; N.k = -1; if (was) ping('left'); }
+  function drop() { subs.forEach(f => f()); zSub.forEach(f => f()); subs = []; zSub = []; zk = null; bk = null; const was = N.rid; N.rid = null; N.k = -1; if (was) { ping('left'); X.here(''); } }
   function watch(rid, k) { // บัญชีเดียวกันเปิดอีกหน้าต่าง: ให้หน้าต่างใหม่ได้ช่องไป หน้าต่างเก่าหยุดส่ง
     let t0; subs.push(F.onValue(R(`s/${rid}/${k}/t`), s => { const t = s.val(); if (t0 === undefined) { t0 = t; return; } if (t === t0 || N.rid !== rid || !N.up) return; const z = zk, b = bk; for (const p of [`s/${rid}/${k}`, `i/${rid}/${k}`, z && `z/${rid}/${z}/${k}`, b && `b/${rid}/${b[0]}/${b[1]}`]) if (p) quiet(F.onDisconnect(R(p)).cancel()); drop(); ping('dup'); }, () => { })); }
   async function take(rid) { // จองที่ว่าง: กติกาในฐานข้อมูลยอมให้จองได้เฉพาะช่องที่ว่างจริง ห้องจึงไม่มีทางเกิน 5 คน
@@ -54,9 +54,9 @@
     for (let k = 0; k < CAP; k++) { if (s[k] && s[k].u !== user.uid) continue; const r = R(`s/${rid}/${k}`); try { await late(F.onDisconnect(r).remove()); await late(F.set(r, { u: user.uid, t: F.serverTimestamp() })); return k; } catch (e) { quiet(F.onDisconnect(r).cancel()); if (e?.code === 'unavailable') throw e; } } return -1;
   }
   N.join = async code => { // '' = จัดห้องให้, มีรหัส = ห้องเพื่อน
-    if (!user || !N.up) return 'off'; const my = ++jb; const L = code ? ['f' + code] : Array.from({ length: ROOMS }, (_, i) => 'p' + (i + 1)); const old = N.rid; if (code && old === L[0]) return ''; if (old) await N.leave();
+    if (!user || !N.up) return 'off'; const my = ++jb; const L = code ? [code[0] === '@' ? code.slice(1) : 'f' + code] : Array.from({ length: ROOMS }, (_, i) => 'p' + (i + 1)); const old = N.rid; if (code && old === L[0]) return ''; if (old) await N.leave();
     try { for (const rid of L) { const k = await take(rid); if (my !== jb) { if (k >= 0) quiet(F.remove(R(`s/${rid}/${k}`))); return 'busy'; } if (k < 0) continue; N.rid = rid; N.k = k; N.why = ''; F.onDisconnect(R(P('i'))).remove(); if (info) quiet(F.set(R(P('i')), info));
-      const put = s => +s.key !== N.k && ping('info', +s.key, s.val()); subs = listen(R('i/' + rid), { onChildAdded: put, onChildChanged: put, onChildRemoved: s => +s.key !== N.k && ping('info', +s.key, null) }); watch(rid, k); ping('join'); return ''; } } catch (e) { return N.why = /permission/i.test(`${e?.code} ${e?.message}`) ? 'rules' : 'off'; } return N.why = 'full'; };
+      const put = s => +s.key !== N.k && ping('info', +s.key, s.val()); subs = listen(R('i/' + rid), { onChildAdded: put, onChildChanged: put, onChildRemoved: s => +s.key !== N.k && ping('info', +s.key, null) }); watch(rid, k); ping('join'); X.here(rid); return ''; } } catch (e) { return N.why = /permission/i.test(`${e?.code} ${e?.message}`) ? 'rules' : 'off'; } return N.why = 'full'; };
   N.leave = async () => { if (!N.rid) return; const rid = N.rid, k = N.k, z = zk, b = bk; drop(); const w = [F.remove(R(`i/${rid}/${k}`))]; if (z) w.push(F.remove(R(`z/${rid}/${z}/${k}`))); if (b) w.push(F.remove(R(`b/${rid}/${b[0]}/${b[1]}`))); await quiet(late(Promise.all(w.map(quiet)), 2500)); await quiet(late(F.remove(R(`s/${rid}/${k}`)), 2500)); };
   N.info = s => { if (s === info) return; info = s; if (N.rid) quiet(F.set(R(P('i')), s)); };
   // ช่องส่งตำแหน่ง: ฟังเฉพาะย่านที่ตัวเองอยู่
@@ -66,5 +66,35 @@
   N.peek = async k => { if (!N.rid) return {}; try { return (await late(F.get(R(`b/${N.rid}/${k}`)), 5000)).val() || {}; } catch (e) { return {}; } };
   N.claim = async (k, cap) => { if (!N.rid) return -1; const rid = N.rid; for (let i = 0; i < cap; i++) { const r = R(`b/${rid}/${k}/${i}`); try { await late(F.onDisconnect(r).remove(), 5000); await late(F.set(r, String(N.k)), 5000); bk = [k, i]; return i; } catch (e) { quiet(F.onDisconnect(r).cancel()); if (e?.code === 'unavailable') return -1; } } return -1; };
   N.free = () => { if (!bk || !N.rid) return; const r = R(`b/${N.rid}/${bk[0]}/${bk[1]}`); bk = null; quiet(F.remove(r)); quiet(F.onDisconnect(r).cancel()); };
+  // ---------- เพื่อน บ้าน และการเทรด (แต่ละอย่างมีกฎในฐานข้อมูลคุมว่าใครอ่านเขียนได้) ----------
+  const X = N.soc = { ok: null, code: '', me: '', fr: new Map(), rq: new Map(), rid: '' }, U = () => user.uid, wr = p => late(p, 9000).then(() => '', e => bad(e) ? 'rules' : 'off'), one = async p => { try { return (await late(F.get(R(p)))).val(); } catch (e) { return undefined; } }, CH = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', rnd = n => Array.from(crypto.getRandomValues(new Uint8Array(n)), b => CH[b % 32]).join('');
+  let sSub = [], sOn = 0, my = '', myP = '', fSub = new Map();
+  X.here = r => { X.rid = r; if (!sOn || !X.ok || !N.up) return; const o = R(`p/${U()}/o`); quiet(F.onDisconnect(o).remove()); quiet(F.set(o, r || '-')); };
+  X.start = async () => { // เรียกครั้งเดียวหลังเริ่มเล่น แล้วเรียกซ้ำได้เมื่อหลุดก่อนเสร็จ
+    if (!user || !N.up || sOn || X.busy) return; X.busy = 1; try {
+      let c = (await late(F.get(R(`p/${U()}/c`)))).val(); for (let i = 0; !c && i < 5; i++) { const n = rnd(6); try { await late(F.update(R('/'), { [`n/${n}`]: U(), [`p/${U()}/c`]: n })); c = n; } catch (e) { if (i > 2 || e?.code === 'unavailable') throw e; } }
+      X.code = c; X.ok = true; sOn = 1; X.here(N.rid || ''); if (my) X.info(my, 1); const u = U();
+      sSub = [...listen(R('q/' + u), { onChildAdded: s => { X.rq.set(s.key, { t: s.val() }); X.look(s.key, X.rq).then(() => ping('soc', 'q', s.key)); }, onChildRemoved: s => { X.rq.delete(s.key); ping('soc', 'q'); } }),
+        ...listen(R('f/' + u), { onChildAdded: s => { const f = { t: s.val(), o: null }; X.fr.set(s.key, f); X.look(s.key, X.fr).then(() => ping('soc', 'f', s.key)); let first = 1; if (fSub.size < 60) fSub.set(s.key, F.onValue(R(`p/${s.key}/o`), v => { const w = f.o; f.o = v.val(); if (!first && !w && f.o) ping('soc', 'on', s.key); else ping('soc', 'f'); first = 0; }, () => { })); }, onChildRemoved: s => { X.fr.delete(s.key); fSub.get(s.key)?.(); fSub.delete(s.key); ping('soc', 'f'); } }),
+        ...listen(R('v/' + u), { onChildAdded: s => ping('soc', 'v', s.key, s.val()), onChildChanged: s => ping('soc', 'v', s.key, s.val()), onChildRemoved: s => ping('soc', 'vx', s.key) })]; ping('soc', 'ok');
+    } catch (e) { X.ok = bad(e) ? false : null; X.wt = Date.now(); ping('soc', 'ok'); } finally { X.busy = 0; } };
+  X.look = async (u, M) => { const v = await one(`p/${u}/i`), o = M?.get(u); if (o && typeof v === 'string') { o.i = v; o.at = Date.now(); } return v; };
+  X.info = (s, f) => { my = s; if (!sOn || !X.ok || s === myP && !f) return; myP = s; quiet(F.set(R(`p/${U()}/i`), s)); };
+  X.who = async k => { const v = await one(`s/${N.rid}/${k}/u`); return typeof v === 'string' ? v : null; };
+  X.find = async c => { const v = await one('n/' + c); return v === undefined ? 'off' : v; };
+  X.ask = u => wr(F.set(R(`q/${u}/${U()}`), F.serverTimestamp())); X.asked = async u => !!await one(`q/${u}/${U()}`);
+  X.yes = u => wr(F.update(R('/'), { [`f/${U()}/${u}`]: F.serverTimestamp(), [`f/${u}/${U()}`]: F.serverTimestamp(), [`q/${U()}/${u}`]: null }));
+  X.no = u => wr(F.remove(R(`q/${U()}/${u}`))); X.bye = u => wr(F.update(R('/'), { [`f/${U()}/${u}`]: null, [`f/${u}/${U()}`]: null }));
+  // บ้าน: h ตัวบ้านเต็ม, g ข้อมูลย่อกับยอดไลก์ไว้เรียงอันดับ, k ใครไลก์ใคร
+  X.hid = i => `${U()}_${i}`; X.hPub = (i, s, n) => wr(F.update(R('/'), { [`h/${U()}/${i}`]: s, [`g/${U()}_${i}/n`]: n, [`g/${U()}_${i}/t`]: F.serverTimestamp() }));
+  X.hGet = async id => { const i = id.lastIndexOf('_'), [h, c, k] = await Promise.all([one(`h/${id.slice(0, i)}/${id.slice(i + 1)}`), one(`g/${id}/c`), one(`k/${id}/${U()}`)]); return { h, c: c || 0, me: !!k }; };
+  X.hLike = (id, on) => wr(F.update(R('/'), { [`k/${id}/${U()}`]: on ? true : null, [`g/${id}/c`]: F.increment(on ? 1 : -1) })); X.likes = async i => +await one(`g/${U()}_${i}/c`) || 0;
+  X.hTop = async by => { try { const s = await late(F.get(F.query(R('g'), F.orderByChild(by), F.limitToLast(30)))), L = []; s.forEach(c => { L.unshift({ id: c.key, ...c.val() }); }); return L; } catch (e) { return bad(e) ? 'rules' : 'off'; } };
+  X.hOne = async id => { const v = await one('g/' + id); return v ? { id, ...v } : null; };
+  // เทรด: t/{รหัส} มีของสองฝั่ง เลขรุ่นของแต่ละฝั่ง และคำยืนยันที่ผูกกับเลขรุ่น ยืนยันตรงกันเมื่อไรถือว่าตกลง แก้อะไรไม่ได้อีก
+  X.tNew = async u => { const id = rnd(16), e = await wr(F.set(R('t/' + id), { a: U(), b: u, ra: 0, rb: 0 })); if (e) return { e }; const q = R(`v/${u}/${U()}`); quiet(F.onDisconnect(q).remove()); const f = await wr(F.set(q, id)); return f ? { e: f } : { id }; };
+  X.tInv = (u, mine) => quiet(F.remove(R(mine ? `v/${u}/${U()}` : `v/${U()}/${u}`))); X.tGet = id => one('t/' + id);
+  X.tOn = (id, f) => F.onValue(R('t/' + id), s => f(s.val()), () => f(null));
+  X.tUp = (id, o) => wr(F.update(R('t/' + id), o)); X.tDel = id => quiet(F.remove(R('t/' + id)));
   addEventListener('pagehide', () => { if (N.rid) quiet(N.leave()); });
 })();
