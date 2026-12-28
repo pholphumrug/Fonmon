@@ -136,3 +136,8 @@ for (const L of Object.values(EXD)) for (const [t, k] of L) ({ h: HATS, k: CAPES
 // ราคาอาวุธ ชุด หมวก ผ้าคลุม เครื่องราง และสกินอาวุธ ขึ้นเท่าตัวทุกร้าน (พาหนะ ทรงผม และยาคงเดิม)
 for (const A of [WT, ...[OUTFITS, HATS, CAPES, CHARMS, WSKIN].map(Object.values)]) for (const o of A) if (o.price) o.price *= 2;
 for (const L of Object.values(SKSH)) for (const e of L) if (e[0] !== 'pet') e[2] *= 2;
+
+// ของเฉพาะปฏิทินล็อกอินรายวัน
+const DLS = 'ล็อกอินรายวัน';
+HATS.dlhat = HT('First Light Cloud', 4, 1, 12, 0, DLS, 'dawn', 'เมฆก้อนแรกของเช้า มาถึงก่อนคุณทุกวัน');
+CAPES.dlcape = CP('Twenty-Eight Mornings', 5, 1, 18, 0, DLS, '#ffb8a0', '#fff2c0', 'star', { atk: .04, hp: .04, spd: .03 }, 'ทุกเช้าที่คุณกลับมา ถูกเย็บไว้ตรงชายผ้าทีละแถว');
