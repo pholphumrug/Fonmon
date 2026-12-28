@@ -9,6 +9,16 @@
         "m": { ".validate": "newData.hasChildren(['rev','dev','at'])", "rev": { ".validate": "newData.isNumber()" }, "dev": { ".validate": "newData.isString() && newData.val().length < 20" }, "at": { ".validate": "newData.isNumber()" }, "$o": { ".validate": false } },
         "j": { ".validate": "newData.isString() && newData.val().length < 300000" },
         "b": { ".validate": "newData.isString() && newData.val().length < 300000" },
+        "l": { "$i": { ".validate": "$i.matches(/^[0-4]$/) && newData.isString() && newData.val().length < 1500" } },
+        "c": {
+          "$i": {
+            ".validate": "$i.matches(/^[1-4]$/)",
+            "m": { ".validate": "newData.hasChildren(['rev','dev','at'])", "rev": { ".validate": "newData.isNumber()" }, "dev": { ".validate": "newData.isString() && newData.val().length < 20" }, "at": { ".validate": "newData.isNumber()" }, "$o": { ".validate": false } },
+            "j": { ".validate": "newData.isString() && newData.val().length < 300000" },
+            "b": { ".validate": "newData.isString() && newData.val().length < 300000" },
+            "$o": { ".validate": false }
+          }
+        },
         "$o": { ".validate": false }
       }
     },

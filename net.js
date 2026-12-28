@@ -22,21 +22,27 @@
   // พักการเชื่อมต่อเมื่อซ่อนหน้าไว้นาน จะได้ไม่กินที่ของคนอื่น
   let hidT = 0, slept = false; document.addEventListener('visibilitychange', () => { clearTimeout(hidT); if (document.hidden) hidT = setTimeout(async () => { slept = true; await N.leave(); F.goOffline(db); }, 24e4); else if (slept) { slept = false; F.goOnline(db); } });
   // ---------- เซฟ: อ่านเฉพาะหัวก่อน ถ้าเลขรุ่นไม่เปลี่ยนไม่ต้องโหลดตัวเซฟ ----------
-  let sv = null; window.FM_REF = async () => {
-    await late(ready, 8000).catch(() => { }); if (!user) return null; const u = 'u/' + user.uid;
+  // 1 บัญชีมี 5 ช่อง: ช่อง 0 อยู่ที่เดิม (เซฟเก่าใช้ต่อได้) ช่อง 1-4 อยู่ใน c/1-4 ส่วน l/0-4 คือข้อมูลย่อไว้วาดหน้าเลือกตัวละคร
+  const sv = {}, SL = [0, 1, 2, 3, 4], at = i => `u/${user.uid}` + (i ? '/c/' + i : ''), bad = e => /permission/i.test(`${e?.code} ${e?.message}`);
+  window.FM_REF = async (i = 0) => {
+    await late(ready, 8000).catch(() => { }); if (!user) return null; const u = at(i), l = `u/${user.uid}/l/${i}`; let ls = null;
     return {
       async get() {
-        const m = (await late(F.get(R(u + '/m')))).val(); if (!m) { sv = null; return { exists: false }; }
-        if (!sv || sv.rev !== m.rev || sv.dev !== m.dev) { const [j, b] = await Promise.all(['/j', '/b'].map(k => late(F.get(R(u + k)), 15000))); sv = { ...m, j: j.val() || '', b: b.val() || null }; }
-        return { exists: true, data: () => ({ ...sv }) };
+        const m = (await late(F.get(R(u + '/m')))).val(); if (!m) { sv[i] = null; return { exists: false }; }
+        const c = sv[i]; if (!c || c.rev !== m.rev || c.dev !== m.dev) { const [j, b] = await Promise.all(['/j', '/b'].map(k => late(F.get(R(u + k)), 15000))); sv[i] = { ...m, j: j.val() || '', b: b.val() || null }; }
+        return { exists: true, data: () => ({ ...sv[i] }) };
       },
       async set(d) {
-        const m = { rev: d.rev, dev: String(d.dev), at: d.at }, w = { m, j: d.j }; if ((sv?.b || null) !== (d.b || null) || !sv) w.b = d.b || null;
-        try { await late(F.update(R(u), w), 12000); } catch (e) { throw { code: /permission/i.test(e?.message || e?.code || '') ? 'invalid_argument' : 'unavailable' }; }
-        sv = { ...m, j: d.j, b: d.b || null };
-      }
+        const m = { rev: d.rev, dev: String(d.dev), at: d.at }, w = { m, j: d.j }, c = sv[i]; if ((c?.b || null) !== (d.b || null) || !c) w.b = d.b || null;
+        try { await late(F.update(R(u), w), 12000); } catch (e) { throw { code: bad(e) ? 'invalid_argument' : 'unavailable' }; }
+        sv[i] = { ...m, j: d.j, b: d.b || null };
+      },
+      async sum(s) { if (s === ls) return; try { await late(F.set(R(l), s)); ls = s; } catch (e) { } },
+      async del(sid) { await late(F.update(R(u), { m: null, j: null, b: null }), 12000); sv[i] = null; try { await late(F.set(R(l), 'x:' + (sid || ''))); } catch (e) { } }
     };
   };
+  // รายชื่อตัวละครของบัญชี: อ่านแค่หัวกับข้อมูลย่อ ไม่โหลดเซฟเต็ม
+  N.slots = async () => { const [l, ...m] = await Promise.all([late(F.get(R(`u/${user.uid}/l`))), ...SL.map(i => late(F.get(R(at(i) + '/m'))))]); const L = l.val() || {}; return SL.map(i => ({ m: m[i].val(), l: typeof L[i] === 'string' ? L[i] : '' })); };
   // ---------- ห้อง ----------
   let subs = [], zSub = [], zk = null, bk = null, info = '', jb = 0; const P = (a, b) => `${a}/${N.rid}/${b ?? N.k}`;
   const quiet = p => p.catch(() => { }), listen = (r, o) => { const L = []; for (const k in o) L.push(F[k](r, o[k], () => { })); return L; };
