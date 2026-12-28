@@ -141,3 +141,9 @@ for (const L of Object.values(SKSH)) for (const e of L) if (e[0] !== 'pet') e[2]
 const DLS = 'ล็อกอินรายวัน';
 HATS.dlhat = HT('First Light Cloud', 4, 1, 12, 0, DLS, 'dawn', 'เมฆก้อนแรกของเช้า มาถึงก่อนคุณทุกวัน');
 CAPES.dlcape = CP('Twenty-Eight Mornings', 5, 1, 18, 0, DLS, '#ffb8a0', '#fff2c0', 'star', { atk: .04, hp: .04, spd: .03 }, 'ทุกเช้าที่คุณกลับมา ถูกเย็บไว้ตรงชายผ้าทีละแถว');
+CHARMS.dlcharm = CH('Morning Dew Bell', 4, 1, { exp: .06, spd: .04 }, 0, DLS, 'star', 'เคาะครั้งเดียว ทั้งเมืองลืมตาพร้อมกัน');
+WSKIN.dlskin = { n: 'Daybreaker', price: 0, src: DLS, c: '#ffc24a', c2: '#ff8a8a', m: '#fff0dc', f: 1, o: 'star', dc: 'holy', d: 'แสงแรกของวันถูกตีเป็นคมอาวุธ' };
+OUTFITS.dlcoat = O('First Light Regalia', 5, 1, 26, 0, DLS, { b: 'seraph', c1: '#fff4e4', c2: '#ffb83a', c3: '#ff8a8a', bk: 'dawnw' }, 'ปีกแสงกางเองเมื่อฟ้าสว่าง ถึงข้างนอกฝนจะยังตก');
+MTS.dawnd = MT_('Dawn Pegasus', 5, 0, DLS, 6.4, ['#ffc24a', '#ff9a8a'], 'วิ่งนำหน้าพระอาทิตย์อยู่หนึ่งก้าวเสมอ');
+// บ้านของผู้เล่น: ห้องสุดท้ายเสมอ ตัวบ้านสร้างใหม่ทุกครั้งที่เข้า (p9h_house.js)
+ROOMS.push({ id: 'home', n: 'บ้านของเรา', x: 704, z: 200, w: 44, d: 48, hm: 1 });
