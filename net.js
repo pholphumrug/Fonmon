@@ -50,7 +50,7 @@
   N.join = async code => { // '' = จัดห้องให้, มีรหัส = ห้องเพื่อน
     if (!user || !N.up) return 'off'; const my = ++jb; const L = code ? ['f' + code] : Array.from({ length: ROOMS }, (_, i) => 'p' + (i + 1)); const old = N.rid; if (code && old === L[0]) return ''; if (old) await N.leave();
     try { for (const rid of L) { const k = await take(rid); if (my !== jb) { if (k >= 0) quiet(F.remove(R(`s/${rid}/${k}`))); return 'busy'; } if (k < 0) continue; N.rid = rid; N.k = k; N.why = ''; F.onDisconnect(R(P('i'))).remove(); if (info) quiet(F.set(R(P('i')), info));
-      const put = s => +s.key !== N.k && ping('info', +s.key, s.val()); subs = listen(R('i/' + rid), { onChildAdded: put, onChildChanged: put, onChildRemoved: s => +s.key !== N.k && ping('info', +s.key, null) }); watch(rid, k); ping('join'); return ''; } } catch (e) { return N.why = 'off'; } return N.why = 'full'; };
+      const put = s => +s.key !== N.k && ping('info', +s.key, s.val()); subs = listen(R('i/' + rid), { onChildAdded: put, onChildChanged: put, onChildRemoved: s => +s.key !== N.k && ping('info', +s.key, null) }); watch(rid, k); ping('join'); return ''; } } catch (e) { return N.why = /permission/i.test(`${e?.code} ${e?.message}`) ? 'rules' : 'off'; } return N.why = 'full'; };
   N.leave = async () => { if (!N.rid) return; const rid = N.rid, k = N.k, z = zk, b = bk; drop(); const w = [F.remove(R(`i/${rid}/${k}`))]; if (z) w.push(F.remove(R(`z/${rid}/${z}/${k}`))); if (b) w.push(F.remove(R(`b/${rid}/${b[0]}/${b[1]}`))); await quiet(late(Promise.all(w.map(quiet)), 2500)); await quiet(late(F.remove(R(`s/${rid}/${k}`)), 2500)); };
   N.info = s => { if (s === info) return; info = s; if (N.rid) quiet(F.set(R(P('i')), s)); };
   // ช่องส่งตำแหน่ง: ฟังเฉพาะย่านที่ตัวเองอยู่
