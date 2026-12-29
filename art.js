@@ -144,7 +144,7 @@ const Art = (() => {
   function poseG(fr, dir) { const side = dir === 3, a = fr === 5 ? -.12 : fr === 6 ? .2 : fr === 7 ? -.5 : 0, x = side ? 54 : 49, y = fr === 7 ? 72 : 75, q = a + 1.15, M = { x, y, a }; let R = [x + Math.sin(q) * 21, y - Math.cos(q) * 21 / SY], L = [x + 1 + SW[fr], y + (fr === 6 ? 5 : fr === 5 ? -4 : 1)]; if (dir === 1 || dir === 4 && fr < 6) { M.x = 96 - M.x; M.m = -1; R[0] = 96 - R[0]; L[0] = 96 - L[0]; } return { R, L, it: [M], both: 1, base: 1 }; }
 /*WPART*/
   // ================= ทรงอาวุธเพิ่ม 10 ทรงต่อชนิด (VER 48) พิกัดเดียวกับ weapon(): จุดจับอยู่ที่ 0,0 =================
-  const WX = (() => {
+  const WH = {}, WX = (() => {
     const W = '#ffffff', INK = '#1c1430', mi = f => { for (const s of [-1, 1]) { g.save(); g.scale(s, 1); f(s); g.restore(); } }, rep = (n, f, a0 = 0) => { for (let i = 0; i < n; i++) { g.save(); g.rotate(a0 + i * 6.28319 / n); f(i); g.restore(); } };
     const ring = (x, y, r, col, w = 2.4, ry) => { g.lineWidth = w + 2; g.strokeStyle = cool(col, .74); g.stroke(el(x, y, r, ry || r)); g.lineWidth = w; g.strokeStyle = col; g.stroke(el(x, y, r, ry || r)); g.lineWidth = w * .3; g.strokeStyle = warm(col, .6); g.stroke(el(x + .3, y - .4, r, ry || r)); };
     const gem = (x, y, r, c) => { P(`M${x} ${y - r * 1.3}L${x + r} ${y}L${x} ${y + r * 1.3}L${x - r} ${y}Z`, c, { lw: .9 }); L([[x - r * .3, y - r * .5], [x + r * .1, y - r * .9]], W, .9); };
@@ -159,6 +159,7 @@ const Art = (() => {
     // ด้ามดาบ: 0 กากบาท 1 โค้ง 2 ปีก 3 วงกลม 4 เขา
     const hilt = (k, c, c2, m) => { LL([[0, -1], [0, 11]], '#4a3040', 3.4); wrap(9, 0, c2, 1.7); orb(0, 13, 2.8, c); if (k === 0) { P('M-12 -5L-9 -8L9 -8L12 -5L9 -2L-9 -2Z', m); gem(0, -5, 2.8, c); } if (k === 1) { P('M-10 -6Q0 -10 10 -6Q13 2 4 12L2 10Q8 2 7 -2L-9 -2Z', m); dot(0, -5, 1.9, c); } if (k === 2) { mi(() => { P('M1 -3Q8 -12 16 -10Q12 -7 14 -5Q10 -4 10 -1Q5 -1 1 -1Z', m); L([[3, -4], [11, -8]], sh(m, .5), .9); }); orb(0, -4, 3, c); } if (k === 3) { P(el(0, -4, 8, 4.4), m); ring(0, -4, 5.4, c, 1, 2.6); } if (k === 4) { mi(() => P('M1 -7Q9 -7 12 -15Q16 -5 9 -1L1 -1Z', m)); gem(0, -5, 3, c); } };
     const rodW = (b, t, m, c, w = 3) => { LL([[0, b], [0, t]], m, w); wrap(8, -8, c, w * .8); P(`M-3.4 ${t + 3}h6.800l-1 -4h-4.800Z`, sh(m, .28), { lw: .9 }); orb(0, b + 1, 2.4, c); };
+    Object.assign(WH, { W, INK, mi, rep, ring, gem, orb, cry, fea, leaf, rib, chn, cogw, wrap });
     return {
       sword: [
         (c, c2, m, O) => { P('M-3 -4Q-6 -26 3 -51Q9 -42 8 -30Q7 -14 3.400 -4Z', m, { sx: 1.5, sy: 0 }); P('M-3 -4Q-6 -26 3 -51Q-1 -30 0 -4Z', sh(m, .5), { nl: 1, flat: 1 }); L([[2.600, -8], [4, -26], [4.600, -40]], c, 1.4); O(2, -12, .42); LL([[0, 0], [0, 13]], INK, 3.4); for (const y of [1, 5, 9]) P(`M0 ${y}l2 2l-2 2l-2 -2Z`, c, { lw: .6, flat: 1 }); P(el(0, -3, 7.500, 3.2), sh(m, -.2)); rib(1, 13, c2, 1, 13); },
