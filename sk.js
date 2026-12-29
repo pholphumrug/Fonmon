@@ -33,7 +33,7 @@ Object.assign(HATS, {
 Object.assign(CAPES, {
   cloudk: CP('Whipped Cloud Cape', 3, 36, 11, 0, SKS[15], '#fff4ec', '#ffb8c8', 'feather', { hp: .04, heal: .05 }, 'ชิมได้ แต่จะหมดเร็ว'), sailk: CP('Torn Sail Cape', 3, 48, 15, 0, SKS[16], '#c8604a', '#ffe0b0', 'torn', { spd: .05, atk: .02 }, 'รับลมได้ทุกทิศ ยกเว้นทิศกลับบ้าน'),
   letterk: CP('Unsent Letter Cape', 4, 62, 20, 0, SKS[17], '#f4e8d0', '#c8433a', 'stripe', { mpr: .35, cdr: .03 }, 'ลายมือบนผ้าเปลี่ยนไปตามคนที่อ่าน'), eclk: CP('Corona Cape', 5, 84, 28, 0, SKS[18], '#2a1848', '#ffa53a', 'flame', { atk: .06, hp: .04 }, 'ชายผ้าเป็นเปลวที่ขอบสุริยุปราคา'),
-  sunset: CP('First Sunset Cape', 5, 91, 32, 0, 'เนื้อเรื่องบทที่ 2: ใครขโมยฝน', '#e8785a', '#ffe0a0', 'star', { atk: .06, spd: .04, hp: .05 }, 'ทอจากเย็นวันแรกในรอบสามร้อยปี'),
+  sunset: CP('First Sunset Cape', 5, 91, 32, 0, 'เควสหลักเมืองเซเลสเทีย: ใครขโมยฝน', '#e8785a', '#ffe0a0', 'star', { atk: .06, spd: .04, hp: .05 }, 'ทอจากเย็นวันแรกในรอบสามร้อยปี'),
 });
 Object.assign(CHARMS, {
   honeyc: CH('Cloud Honey Jar', 3, 39, { heal: .12, hp: .05 }, 0, SKS[15], 'heart', 'หวานเหมือนตอนฝนเพิ่งหยุด'), windkey: CH('Wind-Up Key', 3, 51, { spd: .06, crit: .04 }, 0, SKS[16], 'gear', 'ไขแล้วหัวใจเดินตรงเวลา'),
