@@ -88,6 +88,7 @@
   // บ้าน: h ตัวบ้านเต็ม, g ข้อมูลย่อกับยอดไลก์ไว้เรียงอันดับ, k ใครไลก์ใคร
   X.hid = i => `${U()}_${i}`; X.hPub = (i, s, n) => wr(F.update(R('/'), { [`h/${U()}/${i}`]: s, [`g/${U()}_${i}/n`]: n, [`g/${U()}_${i}/t`]: F.serverTimestamp() }));
   X.hGet = async id => { const i = id.lastIndexOf('_'), [h, c, k] = await Promise.all([one(`h/${id.slice(0, i)}/${id.slice(i + 1)}`), one(`g/${id}/c`), one(`k/${id}/${U()}`)]); return { h, c: c || 0, me: !!k }; };
+  X.hRaw = id => { const i = id.lastIndexOf('_'); return one(`h/${id.slice(0, i)}/${id.slice(i + 1)}`); };
   X.hLike = (id, on) => wr(F.update(R('/'), { [`k/${id}/${U()}`]: on ? true : null, [`g/${id}/c`]: F.increment(on ? 1 : -1) })); X.likes = async i => +await one(`g/${U()}_${i}/c`) || 0;
   X.hTop = async by => { try { const s = await late(F.get(F.query(R('g'), F.orderByChild(by), F.limitToLast(30)))), L = []; s.forEach(c => { L.unshift({ id: c.key, ...c.val() }); }); return L; } catch (e) { return bad(e) ? 'rules' : 'off'; } };
   X.hOne = async id => { const v = await one('g/' + id); return v ? { id, ...v } : null; };
