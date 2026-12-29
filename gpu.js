@@ -1,5 +1,5 @@
 // เก็บปุ่มติดตั้งของเบราว์เซอร์ไว้ให้หน้า ติดตั้งลงเครื่อง
-addEventListener('beforeinstallprompt', e => { e.preventDefault(); window.FM_BIP = e; }); addEventListener('appinstalled', () => { window.FM_BIP = null; });
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); window.FM_BIP = e; window.FM_BIPF?.(); }); addEventListener('appinstalled', () => { window.FM_BIP = null; window.FM_INS = 1; window.FM_BIPF?.(); });
 // ตรวจการ์ดจอและเบราว์เซอร์ก่อนโหลดเกม แล้วบอกวิธีแก้เป็นขั้น ๆ (ทำงานแยกจากตัวเกม ถ้าเกมเปิดไม่ได้หน้านี้ก็ยังขึ้น)
 window.FM_GPU = (() => {
   const U = navigator.userAgent, T = window.GPU_TEST || {}, ua = T.ua || U, ios = /iPhone|iPad|iPod/.test(ua) || /Macintosh/.test(ua) && navigator.maxTouchPoints > 1, and = /Android/.test(ua), win = /Windows/.test(ua), ff = /Firefox\//.test(ua);

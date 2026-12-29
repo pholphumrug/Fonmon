@@ -178,6 +178,7 @@ const Snd = (() => {
   S.bm = (id, i) => { id = { tb_umb: 'captain', tb_ink: 'librarian', tb_clock: 'conductor', tb_king: 'hydra', wb_fox: 'fernlady', wb_golem: 'conductor', wb_moth: 'reaper', whale: 'captain', nectaria: 'fernlady', rustwing: 'captain', postmaster: 'auditor', solarion: 'reaper' }[id] || id; const b = BSS[id]; if (!b || !okS()) return; const t = ac.currentTime, k = i === 'm' ? 3 : i === 'u' ? 4 : i % 3; duck = Math.max(duck, t + .5); recipe(b[k], t, SKV['@' + id + k] || 1); };
   S.die = (z, el) => { if (!okS()) return; const t = ac.currentTime; if (t - (last.die ?? -1) < .04) return; last.die = t; const p = Math.max(.45, Math.min(1.7, 2.1 / z)) * (.94 + Math.random() * .12); tn(520 * p, t, .16, 'square', .1, 240 * p); tn(330 * p, t + .1, .3, 'triangle', .22, 60 * p); nz(t + .02, .22, .3, 2400 * p, 'bandpass', 320); for (let i = 0; i < 3; i++) fm((1500 + Math.random() * 1200) * p, 1.5, 1, t + .12 + i * .05, .12, .05); if (el) I.star(t + .1, 1, .8); };
   S.amb = k => { if (Math.abs(k - amb) < .04) return; amb = k; S.apply(1); };
+  S.rx = (str, v = 1) => { if (okS()) recipe(str, ac.currentTime, v); };
   S.SKS = SKS; S.BSS = BSS; S.SKV = SKV;
   // ใช้วัดความดังตอนทดสอบ
   S.off = async (s, sec = 3) => { const o = [ac, sfx, sg], c = new OfflineAudioContext(1, 44100 * sec, 44100); ac = c; sfx = c.createGain(); sfx.connect(c.destination); if (nb && nb.sampleRate !== 44100) nb = null; sg = 1; recipe(s, .02, 1); [ac, sfx, sg] = o; return (await c.startRendering()).getChannelData(0); };
