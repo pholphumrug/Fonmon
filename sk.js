@@ -315,3 +315,49 @@ const W52 = WT.length, W52N = { aegis: 'โล่ขนมปังปิ้ง'
   EVXI.push(['s', 'skcard', 340]);
 }
 /*/CDAT*/
+/*CDAT59*/
+// ================= VER 59: ชุดตามภาพของเว็บ + ชุดคิดเอง (นับเป็นราคาขายจริง) =================
+{ const G = (g, o) => Object.assign(o, { g }), X = (b, c1, c2, c3, l5, s5, m) => ({ b, c1, c2, c3, l5, s5, sl: c1, ...m }), WM = CP, OF = {
+  o59pastel: O('Rainbow Cardigan Day', 1, 4, 5, 1100, LOOM, X('pastel', '#d8c4ff', '#a88af4', '#8ab6e0', 'jeans', 'knit'), 'คาร์ดิแกนหลายสีที่ถักจากไหมเหลือ กลายเป็นตัวที่ทุกคนถามว่าซื้อที่ไหน'),
+  o59vknit: O('Bookshop Sweetheart', 1, 8, 7, 2200, LOOM, X('vknit', '#fbf4e6', '#7a4a2e', '#a88058', 'check', null), 'กลิ่นกระดาษเก่ากับกาแฟติดเสื้อมาด้วย'),
+  o59trackt: O('Retro Sprint Club', 2, 12, 9, 3900, LOOM, X('trackt', '#24336e', '#e0344a', '#ffffff', 'track', 'track'), 'วอร์มรุ่นคุณพ่อ วิ่งไม่เร็วขึ้นแต่เท่ขึ้น'),
+  o59jersey: O('Number Ten', 2, 15, 11, 5600, LOOM, X('jersey10', '#2a5ae0', '#ffffff', '#3a3c44', 'jersey', 'jersey', { sl: null }), 'ตัวหลักของทีมข้างซอย ยิงได้ทุกลูกยกเว้นจุดโทษ'),
+  o59dunga: O('Mushroom Picker Dungarees', 2, 18, 13, 7600, LOOM, X('dunga', '#6a9a5a', '#b8783a', '#8a5424', 'cord', 'knit'), 'กระเป๋าใหญ่พอใส่เห็ดกับแมวหนึ่งตัว'),
+  o59pdenim: O('Patchwork Denim', 2, 22, 16, 11000, LOOM, X('pdenim', '#6a94c8', '#fff4d8', '#3f649c', 'patch', 'patch'), 'ปะจากยีนส์เจ็ดตัว แต่ละตัวมีเรื่องเล่า'),
+  o59trench: O('Rainy Platform Trench', 3, 28, 21, 18500, LOOM, X('trench', '#c8a878', '#6a4a30', '#2e3036', 'black', null), 'โค้ทของคนที่รอรถไฟเที่ยวสุดท้ายทุกคืน'),
+  o59shell: O('Ridge Trail Shell', 3, 32, 24, 23500, LOOM, X('shellj', '#5a6238', '#e0702c', '#2c2e34', 'gorp', 'gorp'), 'กันฝนได้ทั้งเมือง เพราะเมืองนี้ฝนไม่เคยหยุด'),
+  o59creamb: O('Sunday Cream Blazer', 3, 36, 27, 30000, LOOM, X('creamb', '#f2e6d0', '#b8a084', '#b8a084', 'beige', null), 'ห้ามกินราเมนตอนใส่ตัวนี้'),
+  o59dvest: O('Alley Punk Denim', 3, 42, 31, 40000, LOOM, X('dvest', '#7a7e8a', '#c22a38', '#3a3c46', 'punk', 'vest'), 'เสื้อกั๊กยีนส์กับกางเกงลายสก็อต เดินทีซอยทั้งซอยหันมามอง'),
+  o59vhunt: O('Crimson Night Hunter', 4, 54, 42, 92000, LOOM, X('vhunt', '#2a2430', '#9a1f34', '#d8dce8', 'gothm', null), 'ลิ่มไม้สี่อันบนสายสะพาย ยังไม่เคยต้องใช้ถึงอันที่ห้า'),
+  o59jest: O('Midnight Carnival Jester', 4, 60, 47, 128000, LOOM, X('jesterc', '#5a2a8a', '#e0344a', '#ffd75a', 'jest', 'jest'), 'หัวเราะก่อนมุก แล้วหายไปก่อนจบ'),
+  o59mush: O('Mushroom Forest King', 3, 34, 26, 27000, LOOM, X('mushk', '#f4e4c4', '#c8322e', '#5f9a3f', 'cord', null), 'ป่าทั้งป่าเลือกพระราชา แล้วเห็ดชนะขาดลอย'),
+  o59techw: O('Cyan Circuit Techwear', 3, 38, 29, 33000, LOOM2, X('techw', '#262a34', '#2fe0e8', '#14171e', 'tech', 'tech'), 'กระเป๋าสิบสองช่อง หาของไม่เจอสักช่อง'),
+  o59steam: O('Brasswork Engineer', 3, 40, 30, 36000, LOOM2, X('steamv', '#f0e0c0', '#8a4f28', '#3a2f2c', 'steam', 'poet'), 'ซ่อมได้ทุกอย่างยกเว้นหัวใจ'),
+  o59haori: O('Teal Cloud Haori', 3, 44, 33, 45000, LOOM2, X('haori', '#1f7a80', '#e8b45a', '#f0ece4', 'hakama', 'cloud', { sl: '#ffffff' }), 'เมฆทองบนชายเสื้อลอยไปตามลมจริงบนฟ้า'),
+  o59puff: O('Silver Orbit Puffer', 3, 46, 35, 52000, LOOM2, X('puffer', '#dfe6f2', '#8a92a4', '#c4cad6', 'puff', 'puff'), 'อุ่นเหมือนกอดก้อนเมฆ และเสียงดังกรอบแกรบเหมือนกัน'),
+  o59sakura: O('Sakura Samurai', 4, 50, 39, 74000, LOOM2, X('sakura', '#fbeef2', '#c23a62', '#3a2a4a', 'hakama', null), 'กลีบสุดท้ายร่วงถึงพื้น ก่อนดาบกลับเข้าฝัก'),
+  o59avant: O('Monochrome Runway', 4, 53, 41, 88000, LOOM2, X('avantg', '#26262c', '#ffffff', '#1c1c22', 'avant', 'avant'), 'ไม่มีใครรู้ว่าด้านไหนคือด้านหน้า รวมถึงคนออกแบบ'),
+  o59pins: O('Pinstripe Syndicate', 4, 56, 44, 104000, LOOM2, X('pinsuit', '#3a3a44', '#b8bcc8', '#16161c', 'pins', 'pins'), 'ประชุมทุกคืนวันศุกร์ วาระเดียวคือขนม'),
+  o59dive: O('Abyssal Glow Diver', 4, 58, 45, 116000, LOOM2, X('diver', '#123a48', '#c8862a', '#4affd8', 'tech', 'tech'), 'ลงไปลึกจนปลาต้องถามทางกลับ'),
+  o59siam: O('Golden Lai Thai', 4, 62, 48, 142000, LOOM2, X('siamn', '#6a1f4a', '#f0b83a', '#a8782a', null, null), 'ลายกนกทุกเส้นปักด้วยดิ้นทอง ส่องแสงเองตอนฟ้ามืด'),
+  o59iceq: G('f', O('Queen of First Snow', 4, 68, 53, 195000, LOOM2, X('iceq', '#d6e8fa', '#ffffff', '#8fc4ea', 'iceb', 'ice', { cf: '#e6f0fb' }), 'หิมะแรกของปีตกตรงที่เธอยืนเสมอ')),
+  o59icep: G('m', O('Prince of First Snow', 4, 68, 53, 195000, LOOM2, X('icep', '#c4dcf4', '#ffffff', '#8fc4ea', 'icem', 'icem', { cf: '#e6f0fb' }), 'เย็นชาแค่หน้า ในมือถือโกโก้ร้อน')),
+  o59gothq: G('f', O('Crimson Rose Lolita', 4, 70, 55, 220000, LOOM2, X('gothq', '#241c26', '#a01f3c', '#fbf4f6', 'goth', 'goth'), 'ลูกไม้เจ็ดชั้น กุหลาบไม่เคยเหี่ยว และหนามก็ไม่เคยทื่อ')),
+  o59gothk: G('m', O('Crimson Rose Count', 4, 70, 55, 220000, LOOM2, X('gothk', '#241c26', '#8f1c36', '#f4eef0', 'gothm', 'gothm'), 'เชิญทุกคนมางานเลี้ยง ยกเว้นพระอาทิตย์')),
+  o59cosmo: O('Royal Star Reader', 4, 74, 59, 262000, LOOM2, X('cosmo', '#1f2a66', '#ffd75a', '#3a2a7a', 'black', null), 'เขียนแผนที่ดาวใหม่ทุกคืน เพราะดาวชอบย้ายบ้าน'),
+  o59jelly: O('Glass Jellyfish', 4, 76, 61, 285000, LOOM2, X('jelly', '#5a4ac0', '#8affff', '#ff9ae8', 'tech', null, { cf: '#8affff' }), 'ลอยน้ำได้ ลอยฟ้าได้ แต่เดินบันไดลำบากนิดหน่อย') }, HT5 = {
+  h59flow: HT('Wildflower Crown', 1, 4, 2, 850, LOOM, 'hk_flow', 'ดอกไม้ห้าสีจากหน้าบ้านห้าหลัง'), h59beret: HT('Bookshop Beret', 1, 8, 4, 1600, LOOM, 'hk_beret', 'ใส่แล้วพูดเรื่องศิลปะได้นานขึ้นสามนาที'),
+  h59band: HT('Retro Sweatband', 2, 12, 5, 2600, LOOM, 'hk_band', 'ซับเหงื่อ ซับน้ำฝน ซับน้ำตาหลังแพ้บอส'), h59cap: HT('Street Ten Cap', 2, 15, 6, 4000, LOOM, 'hk_bcap', 'หมวกดำของกัปตันทีมข้างซอย'),
+  h59sun: HT('Cool Until Midnight Shades', 2, 22, 9, 7800, LOOM, 'hk_sun', 'คาดไว้บนหัว เพราะฝนตกทั้งวันไม่มีแดดให้กัน'), h59buck: HT('Trail Bucket Hat', 3, 32, 13, 16500, LOOM, 'hk_buck', 'ปีกหมวกรองน้ำฝนได้พอดีหนึ่งแก้ว'),
+  h59mush: HT('Royal Mushroom Cap', 3, 34, 13, 18500, LOOM, 'hk_mush', 'มีมงกุฎอยู่บนหมวก และมีหอยทากอยู่ในมงกุฎ'), h59hunt: HT('Night Hunter Hat', 4, 54, 22, 70000, LOOM, 'hk_hunt', 'ปีกหมวกกว้างพอซ่อนรอยยิ้ม'),
+  h59jest: HT('Three Bell Jester Hood', 4, 60, 25, 92000, LOOM, 'hk_jest', 'กระดิ่งสามลูก ดังไม่เคยพร้อมกัน'), h59cyg: HT('Cyan Visor Goggles', 3, 38, 15, 23000, LOOM2, 'hk_cyg', 'มองเห็นสัญญาณไวไฟเป็นสีฟ้า'),
+  h59brass: HT('Brasswork Goggles', 3, 40, 16, 26000, LOOM2, 'hk_brass', 'เลนส์สองชั้น ชั้นแรกกันควัน ชั้นสองกันคนรู้ว่าง่วง'), h59silv: HT('Chrome Orbit Shades', 3, 46, 18, 37000, LOOM2, 'hk_silv', 'สะท้อนทุกอย่างยกเว้นคำวิจารณ์'),
+  h59kasa: HT('Sakura Kasa', 4, 50, 20, 55000, LOOM2, 'hk_kasa', 'หมวกสานของนักดาบที่หยุดดูดอกไม้เสมอ'), h59angl: HT('Anglerfish Dive Helm', 4, 58, 24, 84000, LOOM2, 'hk_angl', 'ไฟล่อเหยื่อ ใช้หากุญแจห้องได้ด้วย'),
+  h59mali: HT('Jasmine Gold Chada', 4, 62, 26, 102000, LOOM2, 'hk_mali', 'มาลัยร้อยสดทุกเช้า หอมไปถึงปากซอย'), h59iceh: G('f', HT('First Snow Plume Hat', 4, 68, 29, 142000, LOOM2, 'hk_iceh', 'ขนนกสามเส้นจากนกที่บินผ่านหิมะแรก')),
+  h59icec: G('m', HT('First Snow Crown', 4, 68, 29, 142000, LOOM2, 'hk_icec', 'ผลึกห้ายอด ไม่เคยละลาย แม้อยู่ใกล้คนที่ชอบ')), h59gothb: G('f', HT('Rose Garden Bonnet', 4, 70, 30, 158000, LOOM2, 'hk_gothb', 'หมวกใบเล็กบนหมวกใบใหญ่ บนสวนกุหลาบ')),
+  h59gothm: G('m', HT('Rose Count Top Hat', 4, 70, 30, 158000, LOOM2, 'hk_gothm', 'ข้างในมีค้างคาวหนึ่งตัว หลับอยู่')), h59orbit: HT('Orbit Diadem', 4, 74, 32, 184000, LOOM2, 'hk_orbit', 'ดาวเคราะห์สี่ดวงโคจรรอบหัว ดวงที่ห้ากำลังมา'),
+  h59jely: HT('Jellyfish Bell', 4, 76, 33, 198000, LOOM2, 'hk_jely', 'นุ่มมาก เย็นมาก และแอบหายใจอยู่') }, CP5 = {
+  k59fairy: WM('Frost Fairy Wings', 4, 68, 21, 165000, LOOM2, '#b8dcf8', '#5fc0f4', 'fairyw', { spd: .03, mpr: .3 }, 'ปีกบางเหมือนแผ่นน้ำแข็งบนแก้ว กระพือแล้วหิมะโปรย') };
+  for (const [T, S] of [[OUTFITS, OF], [HATS, HT5], [CAPES, CP5]]) { for (const k in S) { S[k].nw = 59; if (S[k].g === undefined) S[k].g = ''; } Object.assign(T, S); }
+}
+/*/CDAT59*/
