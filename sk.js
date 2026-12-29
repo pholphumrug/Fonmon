@@ -369,3 +369,13 @@ const W52 = WT.length, W52N = { ninja: "คุไนเขี้ยวมัง�
   for (const [T, S] of [[OUTFITS, OF], [HATS, HT5], [CAPES, CP5]]) { for (const k in S) { S[k].nw = 59; if (S[k].g === undefined) S[k].g = ''; } Object.assign(T, S); }
 }
 /*/CDAT59*/
+/*CDAT61*/
+// ================= VER 61: ชุดนักเดินทาง (ชื่อเสียง) + ของเทศกาลปีใหม่ + บอสเทศกาล =================
+{ const RP = 'ชื่อเสียงรวมทุกแมพ', NY = 'เทศกาลปีใหม่', o = O('Rover of Nineteen Maps', 4, 30, 24, 0, RP, { b: 'rove', c1: '#8a6a44', c2: '#3f6a5a', c3: '#ffd06a', l5: 'gorp', s5: null, sl: '#8a6a44' }, 'รอยปะทุกจุดคือหนึ่งแมพที่เคยเดินผ่าน เจ้าของเดิมไม่เคยหลงทางเลย แค่บางทีถึงช้า');
+  o.g = ''; OUTFITS.o61rove = o;
+  const H = { h61way: HT('Lanternbrim Explorer Hat', 3, 15, 11, 0, RP, 'hk_way', 'แผนที่เหน็บข้างหมวก ตะเกียงห้อยปีกหมวก เดินกลางคืนได้โดยไม่ต้องถือไฟ'), h61spark: HT('Countdown Cone', 4, 10, 14, 0, NY, 'hk_spark', 'นาฬิกาบนหมวกเดินถูกแค่วันเดียวในหนึ่งปี') };
+  const C = { k61pack: CP('Everything I Own', 3, 20, 10, 0, RP, '#b8844a', '#ffd06a', 'pack61', { spd: .02, hp: .03 }, 'ที่นอนหนึ่ง กาน้ำหนึ่ง ธงหนึ่ง ที่เหลือคือของที่ยังไม่รู้ว่าเอามาทำไม'), k61comp: CP('Compass of the Nineteen Roads', 4, 40, 20, 0, RP, '#d89a3a', '#ffd97a', 'comp61', { spd: .04, crit: .03 }, 'เข็มไม่ได้ชี้ทิศเหนือ มันชี้ไปที่ที่เรายังไม่เคยไป'), k61rock: CP('Midnight Rocket Quiver', 4, 10, 13, 0, NY, '#24306e', '#ffd75a', 'rock61', { atk: .02, spd: .02 }, 'ห้านัดสุดท้ายของปี ห้ามยืนใกล้ผ้าม่าน') };
+  for (const [T, S] of [[HATS, H], [CAPES, C]]) { for (const k in S) S[k].g = ''; Object.assign(T, S); }
+  Object.defineProperty(MOBS, 'fb_toad', { value: mob('Baron Boomtoad', 1, 9, '', 2.3, 6.2, { ag: 1, tw: 1, tr: 3, boss: 1, tl: 6, bk: 3, fs: 1 }), enumerable: false });
+}
+/*/CDAT61*/
