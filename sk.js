@@ -216,3 +216,102 @@ for (const [cl, [f, th, L]] of Object.entries(WXD)) {
   WXF.forEach(([p, f0, c, c2, m, d], i) => { const j = WX0 + 20 + i; C.w[j] = `${p} ${fn[f0]}`; WFTN[j] = f0; WT[j].lk[C.wp] = { f: f0, c, c2, m, d }; });
 }
 /*/WDAT*/
+/*CDAT*/
+// ================= ของแต่งตัว VER 52: ชุด หมวก ผ้าคลุม ทรงใหม่ (ราคาในนี้คือราคาขายจริง) =================
+const LOOM2 = 'ห้องเสื้อปุยนุ่น'; // ร้านเสื้อของเมืองเหนือเมฆ ขายของที่เมืองแรกไม่มี
+{ const G = (g, o) => Object.assign(o, { g }), X = (b, c1, c2, c3, m) => ({ b, c1, c2, c3, ...m }), SK = { lg: '#fbf7f4', bt: '#6a3a2a' }, WM = CP;
+  Object.assign(OUTFITS, {
+    // ร้านมาดามลูม
+    schoolf: G('f', O('Library Crush', 1, 4, 5, 1000, LOOM, X('cardi', '#f4e8da', '#6a4034', '#8a4438', { ...SK, sl: '#f4e8da' }), 'คาร์ดิแกนตัวโปรดกับกระโปรงลายสก็อต ยืมหนังสือแล้วไม่เคยคืนช้า')),
+    schoolm: G('m', O('Class President', 1, 4, 5, 1000, LOOM, X('cardi', '#f4e8da', '#6a4034', '#6a4436', { pl: 1, bt: '#6a3a2a' }), 'เสื้อไหมพรมกับเนกไท ได้รับเลือกเพราะไม่มีใครลงแข่ง')),
+    nerdf: G('f', O('Straight-A Bookworm', 2, 10, 8, 2900, LOOM, X('cardi', '#ffb8cc', '#ffffff', '#6a3434', SK), 'อ่านคู่มือเกมจบก่อนกดเริ่มเล่นเสมอ')),
+    nerdm: G('m', O('Quiz Bowl Captain', 2, 10, 8, 2900, LOOM, X('cardi', '#24346a', '#ffffff', '#7a4a3a', { pl: 1, bt: '#6a3a2a' }), 'กดกริ่งตอบก่อนฟังคำถามจบทุกครั้ง')),
+    toasto: O('Breakfast Champion', 2, 12, 9, 3800, LOOM, X('toast', '#ff9a6a', '#5fc8b8', '#7a4a34'), 'นักสู้คนแรกที่ชนะศึกโดยยังเคี้ยวขนมปังไม่หมด'),
+    cafeo: O('Midnight Cafe Crew', 2, 16, 12, 6200, LOOM, X('cafe', '#3a2a30', '#e0b04a', '#8a5a48', { sl: '#ffffff', lg: '#5a4048', bt: '#2a2028' }), 'เสิร์ฟกาแฟให้ผีตอนตีสาม ทิปเป็นเหรียญเก่าร้อยปี'),
+    skatero: G('f', O('Starlight Skater', 2, 24, 18, 13000, LOOM, X('skater', '#8ad8ff', '#7a8aff', '#4a6ae0'), 'หมุนเร็วจนฝนรอบตัวกลายเป็นวงแหวน')),
+    voyagero: G('m', O('Skybound Voyager', 2, 24, 18, 13000, LOOM, X('voyager', '#8a4a2a', '#ffd06a', '#3a4a5a'), 'แจ็กเก็ตหนังของนักบินที่บินหาฝั่งซึ่งไม่มีในแผนที่')),
+    admiral: O('Raincoast Admiral', 3, 30, 22, 21000, LOOM, X('admiral', '#1f3a6a', '#ffd75a', '#c8303e'), 'ผู้บัญชาการกองเรือที่แล่นบนน้ำฝน บ่าทองทุกเส้นแลกมาด้วยพายุหนึ่งลูก'),
+    illusiono: O('Grand Illusionist', 3, 36, 27, 30000, LOOM, X('illusion', '#3a1f5a', '#ffc84a', '#b8284a'), 'คำว่าหายตัวไม่เคยเป็นแค่กลลวง'),
+    storyo: G('f', O('Once-Upon-a-Page Gown', 3, 38, 28, 33000, LOOM, X('story', '#d84a7a', '#ffd06a', '#8a2a5a'), 'ชายกระโปรงคือหน้าหนังสือที่ยังเขียนไม่จบ')),
+    liono: G('m', O('Crimson Lion General', 3, 38, 28, 33000, LOOM, X('lion', '#b8502a', '#ffd75a', '#7a2a2a'), 'เกราะแผงคอสิงโต คำรามหนึ่งครั้งศัตรูถอยหนึ่งก้าว')),
+    peacocko: G('f', O('Peacock Court Gown', 4, 58, 45, 116000, LOOM, X('peacock', '#1f9a8a', '#ffd75a', '#1f3a8a'), 'ดวงตาบนชายกระโปรงมองเห็นทุกคนที่นินทา')),
+    falleno: G('m', O('Fallen Choir Knight', 4, 58, 45, 116000, LOOM, X('fallen', '#2a2438', '#ff5a7a', '#5a1f3a'), 'เคยร้องเพลงบนฟ้า ตอนนี้ร้องอยู่ในสนามรบ')),
+    gravelord: O('Graveflame Overlord', 4, 72, 57, 250000, LOOM, X('gravelord', '#2a2a44', '#4ab8ff', '#1c1c34'), 'เกราะกระดูกที่ไฟวิญญาณสีฟ้าไม่ยอมดับ กองทัพเดินตามหลังแม้มองไม่เห็น'),
+    // ห้องเสื้อปุยนุ่น เมืองเหนือเมฆ
+    tideo: G('f', O('Pearl Tide Siren', 3, 44, 33, 46000, LOOM2, X('tide', '#2f8ad0', '#ffc8e0', '#1f4a9a'), 'เกล็ดมุกจากทะเลที่อยู่เหนือเมฆ')),
+    frostmonk: G('m', O('Frost Palm Monk', 3, 44, 33, 46000, LOOM2, X('frostmonk', '#3a7ad8', '#8ff0ff', '#2a3a6a'), 'ฝึกฝ่ามือใต้น้ำตกที่แข็งไปแล้วเจ็ดสิบปี')),
+    yakshao: G('m', O('Emerald Yaksha Guardian', 4, 52, 40, 90000, LOOM2, X('yaksha', '#1f8a5a', '#ffc83a', '#7a1f3a'), 'ยักษ์เฝ้าประตูฟ้า ลงกะแล้วยังไม่ยอมถอดเกราะ')),
+    neondrg: G('m', O('Neon Dragon Jacket', 4, 64, 50, 158000, LOOM2, X('neondrg', '#1a1630', '#ffc83a', '#2a2a48'), 'มังกรบนหลังเสื้อขยับทุกครั้งที่ฟ้าแลบ')),
+    // ร้านแลกของ
+    honeyo: G('f', O('Honeycomb Duchess', 3, 40, 31, 0, SKS[15], X('honey', '#ffc83a', '#ff9a2a', '#3a2430'), 'ผึ้งทั้งสวนยอมสาบานตนให้คนที่ใส่ชุดนี้')),
+    admiralr: O('Crimson Fleet Commander', 4, 52, 41, 0, SKS[16], X('admiral', '#8a1f2f', '#ffd06a', '#1f1a28'), 'โค้ทแดงของผู้บัญชาการที่ไม่เคยยอมลดธง'),
+    fiendv: O('Voidbloom Fiend Lord', 5, 86, 77, 0, SKS[18], X('fiendlord', '#3a1a5a', '#ff4ad0', '#1c1030'), 'หนามทุกแฉกงอกจากคำสัญญาที่ถูกหัก'),
+    fiendr: O('Abyss Fiend Lord', 5, 48, 54, 0, WBSRC, X('fiendlord', '#5a1028', '#ff5a2a', '#2a1238'), 'ลาวาไหลอยู่ในรอยแตกของเกราะ และมันกำลังมองคุณอยู่'),
+    admiralg: O('Ghost Fleet Admiral', 5, 50, 52, 0, TWS, X('admiral', '#2a5a62', '#7dffd8', '#16323a'), 'กองเรือของเขาจมไปนานแล้ว แต่ยังออกลาดตระเวนทุกคืนฝนตก'),
+    dealero: O('Midnight Card Dealer', 4, 30, 31, 0, EVS, X('dealer', '#1f6a4a', '#ffd75a', '#2a2438'), 'แจกไพ่ให้คนกับผีเท่ากัน ไม่เคยโกง แต่ก็ไม่เคยแพ้') });
+  Object.assign(HATS, {
+    h52bows: G('f', HT('Study Date Bows', 1, 4, 2, 800, LOOM, 'hk_bows', 'โบว์คู่กับแว่นกลม ใส่แล้วเลขง่ายขึ้นนิดหน่อย')), h52book: HT('Floating Homework', 2, 10, 5, 2000, LOOM, 'hk_book', 'การบ้านที่ลอยตามมาจนกว่าจะทำเสร็จ'),
+    h52toast: HT('Buttered Toast Hat', 2, 12, 5, 2600, LOOM, 'hk_toast', 'ยังอุ่นอยู่ ห้ามแอบกัด'), h52cake: HT('Strawberry Shortcake Hat', 2, 16, 7, 4400, LOOM, 'hk_cake', 'เดินดี ๆ ครีมหล่นได้'),
+    h52avi: HT('Skybound Goggles', 2, 24, 9, 8800, LOOM, 'hk_avi', 'กันลม กันฝน กันแมลงเข้าตา'), h52tri: HT('Admiral Tricorn', 3, 30, 12, 14500, LOOM, 'hk_tri1', 'ขนนกเอียงไปทางที่พายุกำลังมา'),
+    h52magic: HT('White Rabbit Top Hat', 3, 36, 14, 21000, LOOM, 'hk_magic', 'กระต่ายในหมวกขอค่าเช่าเป็นแครอท'), h52story: G('f', HT('Storyteller Crown', 3, 38, 15, 23000, LOOM, 'hk_story', 'ปากกาขนนกบนมงกุฎจดทุกอย่างที่คุณพูด')),
+    h52lion: G('m', HT('Lion General Helm', 3, 38, 15, 23000, LOOM, 'hk_lion', 'แผงคอตั้งชันเมื่อเจอบอส')), h52pea: G('f', HT('Peacock Diadem', 4, 58, 24, 84000, LOOM, 'hk_pea', 'ขนนกรำแพนเองเวลามีคนชม')),
+    h52halo: G('m', HT('Broken Neon Halo', 4, 58, 24, 84000, LOOM, 'hk_halo', 'วงแหวนไฟนีออนที่ดับไปครึ่งหนึ่ง อีกครึ่งยังดื้ออยู่')), h52skull: HT('Graveflame Skull', 4, 72, 31, 175000, LOOM, 'hk_skull', 'เปลวไฟสีฟ้าบนกะโหลก ใช้ต้มมาม่าไม่ได้'),
+    h52tide: G('f', HT('Coral Pearl Tiara', 3, 44, 18, 32000, LOOM2, 'hk_tide', 'แนบหูแล้วได้ยินเสียงคลื่นเหนือเมฆ')), h52frost: HT('Icicle Circlet', 3, 44, 18, 32000, LOOM2, 'hk_frost', 'ไม่ละลาย แม้ยืนข้างหม้อราเมน'),
+    h52yak: HT('Golden Yaksha Chada', 4, 52, 21, 64000, LOOM2, 'hk_yak', 'เขี้ยวเป็นของแท้ แต่ใจดีกว่าที่เห็น'), h52cap: HT('Dragon Horn Snapback', 4, 64, 27, 110000, LOOM2, 'hk_cap', 'เขาทองงอกทะลุหมวกตั้งแต่วันแรกที่ใส่'),
+    h52bee: HT('Beehive Crown', 3, 40, 16, 0, SKS[15], 'hk_bee', 'มีผึ้งสองตัวเฝ้าให้ฟรี'), h52trir: HT('Crimson Tricorn', 4, 52, 21, 0, SKS[16], 'hk_tri2', 'หัวกะโหลกใต้หยดน้ำแดง ธงที่โจรทุกฝูงรู้จัก'),
+    h52fiend: HT('Abyss Horn Helm', 5, 48, 23, 0, WBSRC, 'hk_fiend', 'เขาข้างเดียวกับตาที่สาม ตาไหนกะพริบก่อนแพ้'), h52trig: HT('Ghost Fleet Tricorn', 5, 50, 22, 0, TWS, 'hk_tri3', 'เปียกน้ำทะเลตลอดเวลา ทั้งที่ไม่มีทะเล') });
+  Object.assign(CAPES, {
+    k52knit: WM('Grandma Knit Shawl', 1, 4, 1, 900, LOOM, '#7a4034', '#f4e8da', 'knit', { hp: .02 }, 'คุณยายถักให้ทุกคืนที่ฝนตก'), k52toast: WM('Butter Slice Cape', 2, 12, 3, 3000, LOOM, '#ffdf9a', '#ffe95a', 'toastc', { spd: .03 }, 'หอมเนยทุกครั้งที่ลมพัด'),
+    k52anchor: WM('Admiral Anchor Chain', 3, 30, 8, 18000, LOOM, '#24346a', '#a8b4c8', 'anchor', { def: .04 }, 'สมอจริง หนักจริง แต่ดูดีมาก'), k52spiral: WM('Hypnotist Spiral', 3, 36, 10, 26000, LOOM, '#2a1a40', '#ffffff', 'spiral', { mpr: .35 }, 'อย่าจ้องนานเกินสามวินาที'),
+    k52hoard: WM('Walking Hoard', 4, 48, 14, 62000, LOOM, '#ffc83a', '#c8303e', 'hoard', { gold: .08 }, 'แบกหีบสมบัติไว้กับตัว จะได้ไม่ต้องกลับไปขุด'), k52fan: WM('Peacock Fan Train', 4, 58, 17, 98000, LOOM, '#1f9a8a', '#ffd75a', 'fan', { crit: .04, hp: .03 }, 'รำแพนเต็มหลัง เดินผ่านประตูต้องเอียงตัว'),
+    k52soul: WM('Soulfire Banner', 4, 72, 22, 190000, LOOM, '#1c1c34', '#4ab8ff', 'soulfl', { atk: .05, leech: .008 }, 'เปลวไฟวิญญาณที่กองทัพใช้นำทาง'),
+    k52tide: WM('Breaking Wave Mantle', 3, 44, 13, 40000, LOOM2, '#1f7ac8', '#8fe8ff', 'tide', { heal: .07 }, 'คลื่นลูกเดียวที่ซัดตามคุณมาทุกที่'), k52ice: WM('Frozen Wings', 4, 52, 16, 82000, LOOM2, '#3a7ad8', '#8ff0ff', 'icew', { def: .04, spd: .03 }, 'ปีกน้ำแข็งที่ลืมวิธีละลาย'),
+    k52neon: WM('Neon Dragon Coil', 4, 64, 20, 130000, LOOM2, '#1a1630', '#ffc83a', 'neon', { atk: .05, crit: .02 }, 'มังกรไฟนีออนที่เลื้อยอยู่บนหลัง'),
+    k52honey: WM('Honeycomb Wings', 3, 40, 12, 0, SKS[15], '#ffc83a', '#ff9a2a', 'honeyc', { heal: .05, hp: .03 }, 'ปีกรังผึ้ง หยดน้ำผึ้งทุกก้าว'), k52wheel: WM('Captain Helm Wheel', 4, 52, 16, 0, SKS[16], '#1f3a6a', '#a8703a', 'wheel', { spd: .05 }, 'พังงาเรือที่ยังหมุนหาทิศเหนือ'),
+    k52pages: WM('Unwritten Pages', 4, 66, 20, 0, SKS[17], '#a8385a', '#ffd06a', 'pages', { cdr: .04 }, 'กระดาษเปล่าที่รอเรื่องของคุณ'), k52tend: WM('Abyss Tendrils', 5, 48, 19, 0, WBSRC, '#4a1030', '#ff5a2a', 'tendril', { atk: .06, leech: .008 }, 'หนวดจากก้นเหว ชอบจับมือกับคนแปลกหน้า'),
+    k52kunai: WM('Nine Blade Fan', 4, 44, 15, 0, TWS, '#2a2440', '#c8d0e8', 'kunai', { crit: .05 }, 'เก้าเล่ม แต่มีคนสาบานว่าเห็นเล่มที่สิบ'), k52cards: WM('Royal Flush Cape', 4, 30, 11, 0, EVS, '#8a1f3a', '#ffd75a', 'cards', { crit: .04 }, 'ไพ่ห้าใบที่ชนะทุกโต๊ะ') });
+  for (const [T, r] of [[OUTFITS, /^(schoolf|schoolm|nerdf|nerdm|toasto|cafeo|skatero|voyagero|admiral[rg]?|illusiono|storyo|liono|peacocko|falleno|gravelord|tideo|frostmonk|yakshao|neondrg|honeyo|fiend[rv]|dealero)$/], [HATS, /^h52/], [CAPES, /^k52/]]) for (const k in T) if (r.test(k)) T[k].nw = 52;
+  // พาหนะใหม่ (โมเดลอยู่ใน p6_mount2.js)
+  Object.assign(MTS, {
+    toastm: MT_('Flying Toast', 2, 78000, CREAM, 4.4, ['#ffd88a', '#fff6d8'], 'กรอบนอกนุ่มใน ร่อนลงด้านที่ทาเนยเสมอ'), surf: MT_('Cloud Surfboard', 3, 185000, CREAM, 4.6, ['#6adfff', '#ffffff'], 'คลื่นลูกเดียวที่ไม่เคยซัดถึงฝั่ง ตามคุณไปทุกที่'),
+    gecko: MT_('Shadow Gecko', 3, 280000, CREAM, 5, ['#8affd0', '#c86aff'], 'ทักเก้าครั้งแล้วโชคดี เดินบนกำแพงได้แต่ไม่ยอมเดินให้ดู'), carou: MT_('Midnight Carousel', 4, 420000, CREAM, 5.2, ['#ffd75a', '#ff9ad0'], 'หนีออกมาจากสวนสนุกที่ปิดไปแล้ว ไฟยังไม่เคยดับ'),
+    ship: MT_('Ghost Pirate Dinghy', 4, 590000, CREAM, 5.6, ['#7dffd8', '#ffd75a'], 'เรือเล็กของกองเรือผี แล่นบนอากาศเพราะไม่มีใครบอกมันว่าทำไม่ได้'), whale: MT_('Constellation Whale', 5, 1500000, CREAM, 6.2, ['#8ab8ff', '#ffe9a0'], 'ลูกวาฬฟ้า พ่นละอองดาวทุกครั้งที่อารมณ์ดี'),
+    turtle: MT_('Island Turtle', 4, 0, EVS, 5.6, ['#5fe8c8', '#ffe27a'], 'แบกเกาะทั้งเกาะไว้บนหลัง ประภาคารยังส่องไฟอยู่'), bonest: MT_('Graveflame Steed', 5, 0, WBSRC, 6, ['#4ab8ff', '#bff0ff'], 'ม้าศึกที่ไม่ยอมตายเป็นครั้งที่สอง ไฟวิญญาณลุกแทนแผงคอ') });
+  EVXI.push(['v', 'turtle', 620]); for (const k of ['toastm', 'surf', 'gecko', 'carou', 'ship', 'whale', 'turtle', 'bonest']) MTS[k].nw = 52;
+  // ชุดเดิม: บอกว่าทรงไหนเหมาะกับใคร (ทุกคนยังใส่ได้ทุกชุด)
+  const F = { dress: 1, qipao: 1, gown: 1, hanfu: 1 }, M = { suit: 1, warplate: 1, samurai: 1, count: 1, viking: 1, slayer: 1, overlord: 1, baller: 1, rescue: 1, ronin: 1, muay: 1, biker: 1, ranger: 1, ninja: 1, pirate: 1, siamg: 1, dboss: 1, dragon: 1 };
+  for (const k in OUTFITS) { const o = OUTFITS[k]; if (o.g === undefined && o.out) o.g = F[o.out.b] || /^(maid|barista|idol|sailor|thai|star|angel|kimono)$/.test(k) ? 'f' : M[o.out.b] || /^(shogun|marshal|phoenixo)$/.test(k) ? 'm' : ''; }
+  // ร้านแลกของสี่แห่งบนฟ้า: ใช้ของดรอปจากแมพนั้น
+  SKSH[15].push(['outfit', 'honeyo', 26000, [['nimbee', 22], ['citron', 14], ['nectaria', 1]]], ['hat', 'h52bee', 14000, [['nimbee', 16]]], ['cape', 'k52honey', 18000, [['nimbee', 18], ['plumbird', 10]]]);
+  SKSH[16].push(['outfit', 'admiralr', 48000, [['skypirate', 24], ['propbot', 14], ['rustwing', 2]]], ['hat', 'h52trir', 26000, [['skypirate', 18]]], ['cape', 'k52wheel', 34000, [['skypirate', 16], ['boilcrab', 14]]]);
+  SKSH[17].push(['cape', 'k52pages', 60000, [['letterling', 18], ['inkblot', 14], ['postmaster', 1]]]);
+  SKSH[18].push(['outfit', 'fiendv', 260000, [['eclknight', 24], ['duskjackal', 20], ['solarion', 3]]]);
+  EVXI.push(['o', 'dealero', 300], ['k', 'k52cards', 200]);
+}
+// ---------- อาวุธใหม่คลาสละ 6 ชิ้น: [ชื่อ, ทรง, สีแสง, สีรอง, สีวัสดุ, เครื่องประดับ] ทรง 10 = ทรงใหม่ของ VER 52 ----------
+const W52 = WT.length, W52N = { aegis: 'โล่ขนมปังปิ้ง', magepunk: 'อุ้งหนามอสูร', wizard: 'คทาพญานาค', witch: 'ไม้กวาดหัวกะโหลก', priest: 'ประคำหน้ายักษ์', technomancer: 'ค้อนขนมปังปิ้ง', runeblade: 'กริชคด', necro: 'เคียวสมอเรือ', hexslinger: 'ปืนปากบานโจรสลัด', chrono: 'คทาพังงาเรือ', alchemist: 'โถน้ำผึ้ง', synthbard: 'กีตาร์ปีกวี', druid: 'คทาพัดนกยูง' };
+{ const BL = '#4ab8ff', AN = ['#ffd75a', '#d83a48', '#3a5aa8', 'anchor'], SK = [BL, '#dfe8f4', '#34345a', 'skullf'], FI = ['#ff6a2a', '#ffc04a', '#6a1834', 'fiend'];
+  const S = [[14, 2, 4600, { hp: .02 }, 'ร้านช่างเฟือง'], [28, 3, 16000, { def: .03 }, 'ร้านช่างเฟือง'], [44, 3, 41000, { spd: .03, mpr: .1 }, 'ร้านช่างเฟือง'], [62, 4, 112000, { leech: .006, crit: .02 }, 'ร้านช่างเฟือง'], [80, 4, 255000, { atk: .03, crit: .02 }, 'ร้านช่างเฟือง'], [50, 5, 0, { atk: .04, leech: .006 }, WBSRC]];
+  const L = WT.slice(0, W52).filter(w => w.atk && w.lv).sort((a, b) => a.lv - b.lv), at = lv => { let a = L[0], b = L[L.length - 1]; for (const w of L) { if (w.lv <= lv) a = w; else { b = w; break; } } return a.lv === b.lv ? a.atk : a.atk + (b.atk - a.atk) * Math.min(1, Math.max(0, (lv - a.lv) / Math.max(1, b.lv - a.lv))); };
+  for (const [lv, r, price, m, src] of S) WT.push({ lv, atk: Math.round(at(lv)), r, price, m, src, nw: 52, look: { v: 6, c: '#fff', m: '#889', o: 0 }, lk: {} });
+  const D = {
+    aegis: [['Golden Crust Aegis', 10, '#ffd83a', '#ff9a5a', '#c67f38'], ['Admiral Bulwark', 0, ...AN], ['Honeycomb Rampart', 6, '#ffc83a', '#ff9a2a', '#8a5a2a', 'honey'], ['Graveflame Gate', 2, ...SK], ['Royal Toast Bastion', 10, '#ff8ade', '#8af5ff', '#8a5ad8', 'halo'], ['Abyss Eye Wall', 8, ...FI]],
+    magepunk: [['Fiendling Claws', 10, '#ffb04a', '#fff0d8', '#5a4a8a'], ['Deckhand Haymakers', 5, ...AN], ['Butter Fist', 4, '#ffd83a', '#ffb08a', '#d8904a', 'toast'], ['Graveflame Grasp', 8, ...SK], ['Voidbloom Talons', 10, '#ff4ad0', '#ffc8f4', '#3a1a5a', 'halo'], ['Abyss Fiend Claws', 10, '#ff6a2a', '#ffd08a', '#6a1834', 'fiend']],
+    wizard: [['Little Naga Rod', 10, '#5fe8c8', '#ffd75a', '#3a9a7a'], ['Navigator Scepter', 1, ...AN], ['Peacock Oracle', 0, '#ffd75a', '#2fd0c0', '#1f7a8a', 'pfeath'], ['Graveflame Scepter', 0, ...SK], ['Emperor Naga Staff', 10, '#ff5a8a', '#ffe27a', '#d8a02a', 'halo'], ['Abyss Watcher', 1, ...FI]],
+    witch: [['Bonfire Broom', 10, '#ff9a4a', '#ff5a5a', '#7a5a4a'], ['Swab the Deck', 0, ...AN], ['Bee Season Broom', 1, '#ffc83a', '#ff9a2a', '#6a4a2a', 'honey'], ['Graveflame Broom', 10, ...SK], ['Midnight Skull Sweeper', 10, '#c86aff', '#ff8af0', '#3a2a6a', 'halo'], ['Abyss Bramble Broom', 0, ...FI]],
+    priest: [['Yaksha Prayer Beads', 10, '#ffe27a', '#ffc83a', '#2f9a6a'], ['Sailor Rosary', 0, ...AN], ['Lucky Hand Rosary', 4, '#ffd75a', '#d8304a', '#2f6a4a', 'card'], ['Graveflame Rosary', 8, ...SK], ['Golden Giant Beads', 10, '#8af5ff', '#ffe27a', '#c83a4a', 'halo'], ['Abyss Eye Beads', 7, ...FI]],
+    technomancer: [['Toast Hammer', 10, '#ffe27a', '#5fc8b8', '#c8506a'], ['Shipwright Mallet', 0, ...AN], ['Card Shark Wrench', 1, '#ffd75a', '#d8304a', '#2f7a5a', 'card'], ['Graveflame Wrench', 1, ...SK], ['Deluxe Toast Hammer', 10, '#ff8ade', '#8af0ff', '#8a5ad8', 'halo'], ['Abyss Crusher', 0, ...FI]],
+    runeblade: [['Rice Field Keris', 10, '#ffd75a', '#d89a3a', '#c8d0dc'], ['Boarding Cutlass', 0, ...AN], ['Royal Flush Saber', 2, '#ffd75a', '#d8304a', '#e8ecf8', 'card'], ['Graveflame Blade', 3, ...SK], ['Moonwater Keris', 10, '#6ae8ff', '#ffe27a', '#8a9af0', 'halo'], ['Abyss Fiend Blade', 4, ...FI]],
+    necro: [['Anchor Reaper', 10, '#5ff0e0', '#ffd06a', '#5a7a9a'], ['Twin Tide Scythe', 0, ...AN], ['Peacock Sickle', 1, '#ffd75a', '#2fd0c0', '#1f7a8a', 'pfeath'], ['Graveflame Scythe', 1, ...SK], ['Golden Anchor of the Deep', 10, '#ff8a4a', '#fff0a0', '#d8a02a', 'halo'], ['Abyss Harvest', 0, ...FI]],
+    hexslinger: [['Rusty Flintlock', 10, '#ff9a4a', '#ffd06a', '#8a92a8'], ['Admiral Sidearm', 0, ...AN], ['Toaster Blaster', 1, '#ffd83a', '#5fc8b8', '#e8804a', 'toast'], ['Graveflame Pistol', 0, ...SK], ['Ghost Fleet Blunderbuss', 10, '#7dffd8', '#d8fff2', '#2a6a72', 'halo'], ['Abyss Maw', 1, ...FI]],
+    chrono: [['Helmsman Hourhand', 10, '#ff5a5a', '#ffd06a', '#9a6238'], ['Eight Bells Clock', 0, ...AN], ['Lucky Seven Hourglass', 1, '#ffd75a', '#d8304a', '#2f7a5a', 'card'], ['Graveflame Hourglass', 1, ...SK], ['Stormwheel of Fate', 10, '#8af0ff', '#ffe27a', '#6a5ad8', 'halo'], ['Abyss Countdown', 0, ...FI]],
+    alchemist: [['Honey Pot', 10, '#ffc83a', '#d8904a', '#e8b04a'], ['Captain Teapot', 4, ...AN], ['Toast Jam Jar', 8, '#ff6a8a', '#ffd83a', '#c67f38', 'toast'], ['Graveflame Skull Flask', 2, ...SK], ['Royal Jelly Jar', 10, '#ff8ade', '#ffe27a', '#8a6af0', 'halo'], ['Abyss Reagent Case', 5, ...FI]],
+    synthbard: [['Garage Flying V', 10, '#ff8a3a', '#ffe27a', '#c8303e'], ['Shanty Strings', 1, ...AN], ['Peacock Banjo', 1, '#ffd75a', '#2fd0c0', '#1f7a8a', 'pfeath'], ['Graveflame Lute', 0, ...SK], ['Neon Dragon V', 10, '#5cf0ff', '#ff5ab8', '#2a2050', 'halo'], ['Abyss Encore', 0, ...FI]],
+    druid: [['Garden Peacock Fan', 10, '#2fd0c0', '#ffd75a', '#2f9a6a'], ['Harbor Signpost', 7, ...AN], ['Beekeeper Branch', 3, '#ffc83a', '#fff0c0', '#8a5a2a', 'honey'], ['Graveflame Fern', 5, ...SK], ['Sapphire Court Fan', 10, '#ff8af0', '#ffe27a', '#3a5ad8', 'halo'], ['Abyss Antlers', 2, ...FI]] };
+  for (const cl in CLASSES) { const C = CLASSES[cl], L2 = D[cl]; if (!L2) continue; while (C.w.length < W52) C.w.push(C.w[C.w.length - 1]); L2.forEach(([n, k, c, c2, m, o], i) => { C.w[W52 + i] = n; WT[W52 + i].lk[C.wp] = [k, c, c2, m, o || 0]; (WXN[cl] ||= {})[W52 + i] = k === 10 ? W52N[cl] : WXN[cl][WX0 + WXD[cl][2].findIndex(s => +s.split(',')[1] === k)]; }); }
+  // สกินอาวุธใหม่ ใช้ได้ทุกอาชีพ
+  const SKN = (n, price, src, c, m, o, d) => ({ n, price, src, c, m, o, d, nw: 52 }), SM = 'ร้านค้า';
+  Object.assign(WSKIN, { sktoast: SKN('Buttered Up', 14000, SM, '#ffd83a', '#c67f38', 'toast', 'ขนมปังปิ้งหน้ายิ้มติดอยู่บนอาวุธ หอมจนมอนหันมามอง'), skhoney: SKN('Honey Drip', 20000, SM, '#ffb82a', '#8a5a2a', 'honey', 'รังผึ้งย้อยน้ำผึ้ง มีผึ้งตัวหนึ่งไม่ยอมไปไหน'), skanchor: SKN('Admiral Steel', 34000, SM, '#ffd75a', '#3a5aa8', 'anchor', 'สมอทองบนเหล็กกล้าสีน้ำเงินของกองเรือ'), skpea: SKN('Peacock Plume', 52000, SM, '#ffd75a', '#1f8a8a', 'pfeath', 'ขนนกยูงห้าเส้นกางออกทุกครั้งที่ฟาด'), skhalo: SKN('Fallen Halo', 78000, SM, '#ff5a7a', '#3a3050', 'halo', 'วงแหวนแตกกับปีกสีคืน ของที่ตกลงมาจากฟ้าพร้อมเจ้าของ'), skgrave: SKN('Graveflame', 120000, SM, '#4ab8ff', '#34345a', 'skullf', 'หัวกะโหลกไฟวิญญาณ มองคุณอยู่ตลอดเวลา'), skcard: SKN('Royal Flush', 0, EVS, '#ffd75a', '#1f6a4a', 'card', 'ไพ่สามใบที่ชนะทุกโต๊ะ'), skfiend: SKN('Abyss Fiend', 0, WBSRC, '#ff6a2a', '#6a1834', 'fiend', 'เขาอสูรกับดวงตาที่ไม่เคยหลับ') });
+  EVXI.push(['s', 'skcard', 340]);
+}
+/*/CDAT*/
