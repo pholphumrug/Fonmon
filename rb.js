@@ -2,6 +2,16 @@
 const RB = (() => {
   const q = (nm, k, o, d, snd) => ({ nm, k, d, mp: 18, cd: 9, p: 1, r: 3, ...o, snd });
   const L = {
+    ninja: [[
+      q('Fang Dance', 'slash', { p: 4.8, n: 4, cd: 8 }, 'เขี้ยวมังกรแดงสี่คม ฟันสลับซ้ายขวาไม่มีจังหวะหยุด', 'cut::1.3 swish:.1:1.4 cut:.12:1.5 cut:.24:1.3 slam:.36:1.5:.6'),
+      q('Death Mark', 'pillar', { p: 5.2, r: 3, cd: 10 }, 'ประทับตรามรณะไว้บนหัว แล้วตรานั้นก็ทวงหนี้', 'chime::.6:.6 whoosh:.3:.8 boom:.55:1 cut:.6:1.6')], [
+      q('Paper Bomb Rain', 'storm', { p: 1.2, n: 9, r: 4.8, cd: 10 }, 'ยันต์ระเบิดเก้าใบปลิวลงมาพร้อมกัน', 'leaf::1.5 fuse:.1:1.4 boom:.35:1.4:.7 boom:.55:1.5:.7 boom:.75:1.3:.8'),
+      q('Dragon Shadow Tide', 'wave', { p: 3.4, r: 2.6, cd: 9 }, 'เงามังกรดำพุ่งออกจากใต้เท้า กลืนทุกอย่างในแนว', 'roar::.7:.7 sub:.05:.9 whoosh:.1:.7 boom:.3:1.1:.6')]],
+    dread: [[
+      q('Blood Moat', 'field', { p: .9, r: 4.8, dur: 7, hot: .018, slow: .3, cd: 13, mp: 22 }, 'คูเลือดรอบตัว ศัตรูช้าลง เรายืนแล้วฟื้น HP', 'splash::.6 bubble:.2:.6 sub:.3:.8:.6'),
+      q('Iron Sentence', 'cage', { p: 4.2, r: 4, stun: 1.2, cd: 10 }, 'กรงเหล็กหนามปิดล้อม แล้วหุบเข้าหากัน', 'chain::.6 clang:.15:.7 clang:.4:.6 slam:.8:.7')], [
+      q('Void Cleaver', 'wave', { p: 3.8, r: 2.6, cd: 8 }, 'คมดาบแห่งห้วงมืดพุ่งไถลไปกับพื้น', 'whoosh::.6 cut:.1:.7 warp:.15:.6:.7 boom:.35:.9:.7'),
+      q('Ruin Cyclone', 'tornado', { p: 1, r: 3, dur: 5, cd: 11, mp: 22 }, 'หมุนดาบจนเกิดพายุ พายุนั้นไม่ยอมหยุดตามเรา', 'wind::.7 swish:.1:.6 swish:.4:.6 roar:.3:.7:.5')]],
     aegis: [[
       q('Moat of Light', 'field', { mp: 22, cd: 13, p: .95, r: 4.6, dur: 6, hot: .016 }, 'คูน้ำแสงล้อมปราสาท ศัตรูเจ็บ เราฟื้น HP ต่อเนื่อง', 'splash::.7 hum:.1:1.2:.6 chime:.3:1:.5'),
       q("King's Order", 'taunt', { mp: 16, cd: 11, p: 1.8, r: 7.5, def: .4, dur: 6, heal: .08 }, 'มงกุฎยักษ์ลอยเหนือหัว ศัตรูทุกตัวต้องหันมาหาเรา', 'gong::1.1:.6 plate:.1:1.2 choir:.15:.8:.5')], [
@@ -79,6 +89,32 @@ const RB = (() => {
     mines: { p: 1.15, n: 6, r: 3.6, cd: 10, mp: 20 }, rings: { p: 1.05, n: 4, r: 6.4, cd: 10, mp: 20 }, fan: { p: 3.4, n: 3, r: 2.1, cd: 9, mp: 18 }, march: { p: 3.5, n: 5, r: 1.9, cd: 10, mp: 20 }, mind: { p: 5, r: 2.4, cd: 5, mp: 14 }, grasp: { p: 3.5, r: 3.8, cd: 9, mp: 18 }, grand: { p: 6.5, n: 10, r: 6.5, cd: 26, mp: 36, u: 1 }
   }, q = (nm, k, d, snd, o) => ({ nm, k, d, p: 1, r: 3, cd: 10, mp: 20, ...B[k], ...o, snd });
   const L = {
+    ninja: [[
+      q('Dragon Descent', 'leap', 'ขึ้นไปบนหลังมังกรแดง แล้วทิ้งตัวลงมาพร้อมเขี้ยว', 'whoosh::1.2 roar:.2:1.1:.5 cut:.5:1.2 slam:.52:1.2', { p: 3.8 }),
+      q('Kunai Fan', 'fan', 'กางมือครั้งเดียว คุไนแดงผุดขึ้นเป็นสามแนว', 'swish::1.6 cut:.1:1.6 cut:.2:1.7 cut:.3:1.8', { p: 3.5, dot: .2 }),
+      q('Crescent Fuma', 'boomer', 'ดาวกระจายฟูมะแดงบินออกไปแล้ววนกลับมือ', 'swish::.9 whoosh:.1:1.5 cut:.4:1.3 swish:.9:1.1', { p: 2.05 }),
+      q('Falling Fang', 'meteor', 'เขี้ยวมังกรยักษ์ปักลงกลางวง', 'whistle::.7:.5 roar:.4:.9:.5 slam:.95:.9 cut:1:.8', { stun: .6 }),
+      q('Red Silk Rings', 'rings', 'แพรไหมแดงคลี่ออกเป็นสี่วง คมกว่าที่คิด', 'swish::1.2 harp:.1:.7:.5 cut:.35:1.6 cut:.7:1.7 cut:1:1.8'),
+      q('Crimson Dragon Execution', 'grand', 'มังกรแดงทั้งตัวเลื้อยขึ้นจากพื้น พ่นเขี้ยวใส่ไม่หยุด แล้วงับปิดฉาก', 'roar::.6 quake:.2:.8 cut:.7:1.2 cut:.95:1.3 cut:1.2:1.2 cut:1.5:1.4 roar:2:.5 slam:2.45:.6 boom:2.5:.6', { p: 7 })], [
+      q('Parade of Shades', 'march', 'เงาห้าร่างวิ่งผ่านสนามเป็นขบวน ไม่มีใครเห็นตัวจริง', 'whoosh::1.5 swish:.1:1.6 swish:.2:1.7 swish:.3:1.6 cut:.4:1.5', { p: 3.6 }),
+      q('Paper Bomb Garden', 'mines', 'ยันต์ระเบิดแปดใบวางเรียงเหมือนแปลงดอกไม้', 'leaf::1.4 fuse:.2:1.5 boom:.65:1.4 boom:.78:1.5 boom:.9:1.4', { n: 8, p: .92 }),
+      q('Shadow Windmill', 'spinray', 'กังหันดาวกระจายเงาหมุนกวาดรอบตัว', 'whoosh::1 swish:.3:1.3 swish:.6:1.4 swish:.9:1.5 cut:1.2:1.4', { n: 3, p: .88 }),
+      q('Ripples of Ink', 'rings', 'หมึกเงากระเพื่อมออกสี่ระลอก มีหน้ากากผุดขึ้นมาดู', 'sub::1.1 splash:.1:.7 splash:.4:.8 splash:.7:.9 splash:1:1', { slow: .3 }),
+      q('Swarm of Kunai', 'fan', 'คุไนเงานับร้อยพุ่งขึ้นจากพื้นสามแนว', 'swish::1.8 swish:.08:1.9 cut:.15:1.7 cut:.25:1.8 cut:.35:1.9', { p: 3.6 }),
+      q('Ten Thousand Shadows', 'grand', 'เงานินจายักษ์ยืนขึ้นบังทั้งฟ้า แล้วคุไนทุกเล่มก็ตกลงมาพร้อมกัน', 'sub::.6 roar:.3:.6:.6 swish:.7:1.4 swish:.9:1.5 swish:1.1:1.4 swish:1.3:1.6 swish:1.5:1.5 warp:2:.6 boom:2.5:.6', { n: 13, p: 6.9 })]],
+    dread: [[
+      q('Crimson Landing', 'leap', 'กระโดดลงมาทั้งเกราะ พื้นแตกและเลือดกลับเข้าตัว', 'whoosh::.7 plate:.2:.7 slam:.5:.7 quake:.55:.9:.7', { heal: .05 }),
+      q('Blood Tide', 'rings', 'คลื่นเลือดสี่ระลอกซัดออกจากตัว ฟื้น HP ให้เรา', 'splash::.6 sub:.1:.8 splash:.35:.7 splash:.7:.8 splash:1:.9', { heal: .08 }),
+      q('Oathbound Knights', 'march', 'อัศวินที่เคยสาบานไว้ลุกขึ้นมาเดินทัพอีกครั้ง', 'stamp::.7 plate:.1:.8 stamp:.25:.7 stamp:.5:.7 slam:.6:1'),
+      q('Coffin Drop', 'meteor', 'โลงศพเหล็กร่วงลงมา ใครอยู่ใต้โลงก็อยู่ต่อเลย', 'creak::.6 chain:.3:.6 slam:.95:.6 bell:1:.5:.7', { stun: 1 }),
+      q('Chain Reaper', 'spinray', 'โซ่หนามเหวี่ยงรอบตัว ลดดาเมจที่ได้รับ', 'chain::.7 swish:.2:.7 chain:.5:.8 swish:.8:.7 chain:1.1:.8', { def: .2, dur: 5 }),
+      q('Cathedral of Blood', 'grand', 'มหาวิหารเลือดผุดขึ้นทั้งหลัง ระฆังตีจนคนสุดท้ายล้ม ฟื้น HP 22%', 'bell::.5 quake:.2:.6 choir:.4:.6 bell:.8:.5 bell:1.2:.5 bell:1.6:.5 splash:2:.5 slam:2.45:.5 boom:2.5:.6', { heal: .22 })], [
+      q('Widowmaker', 'boomer', 'ขวานเพชฌฆาตหมุนออกไป แล้วกลับมาพร้อมเสียงร้อง', 'swish::.6 cut:.3:.7 whoosh:.6:.7 thud:.95:.8', { p: 2.05 }),
+      q('Black Moon Fan', 'fan', 'จันทร์ดำสามเสี้ยวพุ่งขึ้นจากรอยแยก', 'cut::.7 whoosh:.1:.7 cut:.2:.8 warp:.3:.7', { p: 3.6 }),
+      q('Grave Blades', 'mines', 'ดาบหักหกเล่มปักรอ ใครผ่านก็ได้ร่วมหลุม', 'clang::.6 clang:.15:.7 clang:.3:.6 warp:.6:.7 boom:.75:1.1'),
+      q('Fallen Star Sword', 'meteor', 'ดาบยักษ์ที่หลอมจากดาวตก ตกลงมาอีกรอบ', 'whistle::.6 whoosh:.4:.6 slam:.95:.6 boom:1:.8', { stun: .7 }),
+      q('Abyssal Plunge', 'leap', 'หายลงไปในห้วงมืด แล้วโผล่ลงมาจากฟ้า', 'warp::.6 whoosh:.2:.7 slam:.5:.7 cut:.55:.7', { p: 3.8 }),
+      q('Eclipse Greatsword', 'grand', 'อัศวินดำสูงเท่าภูเขาชูดาบบังดวงอาทิตย์ แล้วฟันลงมาทีเดียว', 'gong::.4 sub:.2:.6 warp:.5:.5 cut:.8:.7 cut:1.1:.8 cut:1.4:.7 roar:1.9:.5 slam:2.45:.5 boom:2.5:.5', { p: 7.1 })]],
     aegis: [[
       q('Portcullis Drop', 'meteor', 'ประตูเหล็กของปราสาทร่วงจากฟ้า ทับทุกตัวในวงแล้วมึน', 'chain::.7 creak:.2:.6 slam:.95:.7 clang:1:.8', { stun: 1 }),
       q('Knights of Stone', 'march', 'รูปปั้นอัศวินห้าตนเดินทัพผ่าน ชนศัตรูกระเด็นเป็นแถว', 'stamp::.8 stamp:.25:.8 stamp:.5:.8 plate:.1:1 slam:.6:1.2'),
@@ -260,6 +296,12 @@ const RB = (() => {
 // ================= ชุด หมวก อาวุธประจำสายจุติ (ได้ตอนจุติ) =================
 // w = [ชื่ออาวุธ, สี, สีรอง, เนื้อ, ลวดลาย, ขั้นทรง v หรือ null, ทรงพิเศษ f หรือ null, ของประดับ dc]
 const RBS = {
+  ninja: [
+    { o: 'Red Fang Shozoku', od: 'ปีกมังกรข้างเดียวก็พอ อีกข้างเอาไว้ซ่อนมีด', h: 'Red Fang Hood', hd: 'มังกรบนหน้าผากกะพริบตาให้เฉพาะคนที่จะโดนฟัน', out: { b: 'dasn', c1: '#1a1420', c2: '#ff4a6a', c3: '#4a1a2c', cape: '#8a1a34', bk: 'drgcoil' }, hk: 'rb_dasn', w: ['Fang of the Red Dragon', '#ff4a6a', '#ffd06a', '#2a1a28', 'flame', 7, 1, 'flame'], tr: ['#ff4a6a', '#ffd06a', 'petal'], fx: 'flame' },
+    { o: 'Regalia of Shades', od: 'ในชุดนี้มีคนอยู่หลายคน แต่ออกมาทีละคน', h: 'Crown of Shades', hd: 'หน้ากากข้าง ๆ เถียงกันว่าใครเป็นตัวจริง', out: { b: 'dlegion', c1: '#2a1f4a', c2: '#8a6bff', c3: '#1a1030', cape: '#3a2a7a', bk: 'legionb' }, hk: 'rb_dleg', w: ['Shuriken of Ten Thousand', '#8a6bff', '#c8b4ff', '#2a1f4a', 'star', 6, 0, 'star'], tr: ['#8a6bff', '#c8b4ff', 'spark'], fx: 'star' }],
+  dread: [
+    { o: 'Blood Cathedral Plate', od: 'กระจกโบสถ์ตรงอกเปลี่ยนสีตามจำนวนคนที่เราช่วยไว้', h: 'Blood Crown Helm', hd: 'มงกุฎนี้ไม่ได้รับมา ต้องจ่ายทุกวัน', out: { b: 'bwarden', c1: '#7a1a2c', c2: '#ffb04a', c3: '#2a0a14', cape: '#8a1428', bk: 'bcross' }, hk: 'rb_bward', w: ['Bell of the Blood Oath', '#ff4a5e', '#ffb04a', '#6a1626', 'sun', 7, 1, 'sun'], tr: ['#ff4a5e', '#ffb04a', 'ember'], fx: 'flame' },
+    { o: 'Abyss Slayer Plate', od: 'ครึ่งหนึ่งเป็นเกราะ อีกครึ่งเป็นสิ่งที่เกราะกันไว้', h: 'Horn of the Abyss', hd: 'เคยมีสองข้าง อีกข้างแลกกับดาบ', out: { b: 'abyssk', c1: '#2a2438', c2: '#a05aff', c3: '#120a1e', cape: '#2a1450', bk: 'abysb' }, hk: 'rb_abys', w: ['Headsman of the Eclipse', '#a05aff', '#e0c8ff', '#1b1626', 'eye', 7, 0, 'flame'], tr: ['#a05aff', '#5a2aa0', 'ember'], fx: 'void' }],
   aegis: [
     { o: 'Citadel Bulwark Plate', od: 'เกราะที่มีหอคอยบนบ่า ยามเฝ้าประตูอยู่ข้างในจริง ๆ', h: 'Battlement Helm', hd: 'ธงบนยอดปลิวเองแม้ไม่มีลม', out: { b: 'citadel', c1: '#e8ecff', c2: '#ffc94a', c3: '#4a5fa8', cape: '#2f5fd8', bk: 'castle' }, hk: 'rb_citadel', w: ['Bastion Gate', '#ffd75a', '#fff6d0', '#4a6ad8', 'sun', 6, null, 'star'], tr: ['#ffd75a', '#8ab8ff', 'star'], fx: 'shield' },
     { o: 'Vanguard War Plate', od: 'รอยบุบทุกรอยอยู่ด้านหน้า ไม่มีด้านหลังเลย', h: 'Winged Vanguard Helm', hd: 'พู่ไฟลุกสูงขึ้นตามจำนวนศัตรู', out: { b: 'vanguard', c1: '#c8323c', c2: '#ffd75a', c3: '#3a1a2a', cape: '#ff7a3a', bk: 'banners' }, hk: 'rb_vanguard', w: ['Lance of First Charge', '#ff5a3a', '#ffe08a', '#8a1f2a', 'flame', 7, 0, 'flame'], tr: ['#ff6a3a', '#ffd75a', 'ember'], fx: 'bolt' }],
