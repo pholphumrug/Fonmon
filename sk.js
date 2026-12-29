@@ -131,8 +131,8 @@ Object.assign(WSKIN, {
   xfoxs: { n: 'Foxfire Moon', r: 5, price: 0, src: EXS('Kitsura'), c: '#8fc8ff', m: '#f4f2ff', o: 'flame', d: 'ไฟจิ้งจอกสีน้ำเงินที่ไหม้ได้แม้อยู่ใต้น้ำ' }, xgolems: { n: 'Molten Gearheart', r: 5, price: 0, src: EXS('Colossus'), c: '#ff7a2a', m: '#5a4a5a', o: 'flame', d: 'หัวใจเฟืองที่ยังหลอมไม่เสร็จ' },
   xmoths: { n: 'Thousand Lamps', r: 5, price: 0, src: EXS('Lumen'), c: '#ffd87a', m: '#4a2f5a', o: 'star', d: 'ไฟพันดวงที่เลือกมาอยู่กับคุณแทน' }, xwhales: { n: 'Eye of the Storm', r: 5, price: 0, src: EXS('Nimbus'), c: '#8ff0ff', m: '#2a4a88', o: 'star', d: 'เงียบที่สุดตรงกลาง ดังที่สุดตรงคม' },
 });
-const EXD = { wb_fox: [['h', 'xfoxh'], ['k', 'xfoxk'], ['s', 'xfoxs']], wb_golem: [['h', 'xgolemh'], ['k', 'xgolemk'], ['s', 'xgolems']], wb_moth: [['h', 'xmothh'], ['k', 'xmothk'], ['s', 'xmoths']], whale: [['h', 'xwhaleh'], ['k', 'xwhalek'], ['s', 'xwhales']], tb_umb: [['h', 'xumbh'], ['k', 'xumbk']], tb_ink: [['h', 'xinkh'], ['k', 'xinkk']], tb_clock: [['h', 'xclockh'], ['k', 'xclockk']] };
-for (const L of Object.values(EXD)) for (const [t, k] of L) ({ h: HATS, k: CAPES, s: WSKIN })[t][k].ex = 1;
+const EXD = { wb_fox: [['o', 'kabuto'], ['h', 'kabutoh'], ['h', 'xfoxh'], ['k', 'xfoxk'], ['s', 'xfoxs']], wb_golem: [['o', 'stormk'], ['h', 'warhelm'], ['h', 'xgolemh'], ['k', 'xgolemk'], ['s', 'xgolems']], wb_moth: [['o', 'countr'], ['h', 'counth'], ['h', 'xmothh'], ['k', 'xmothk'], ['s', 'xmoths']], whale: [['o', 'jarl'], ['h', 'vikingh'], ['h', 'xwhaleh'], ['k', 'xwhalek'], ['s', 'xwhales']], tb_umb: [['h', 'xumbh'], ['k', 'xumbk']], tb_ink: [['h', 'xinkh'], ['k', 'xinkk']], tb_clock: [['h', 'xclockh'], ['k', 'xclockk']] };
+for (const L of Object.values(EXD)) for (const [t, k] of L) ({ o: OUTFITS, h: HATS, k: CAPES, s: WSKIN })[t][k].ex = 1;
 // ราคาอาวุธ ชุด หมวก ผ้าคลุม เครื่องราง และสกินอาวุธ ขึ้นเท่าตัวทุกร้าน (พาหนะ ทรงผม และยาคงเดิม)
 for (const A of [WT, ...[OUTFITS, HATS, CAPES, CHARMS, WSKIN].map(Object.values)]) for (const o of A) if (o.price) o.price *= 2;
 for (const L of Object.values(SKSH)) for (const e of L) if (e[0] !== 'pet') e[2] *= 2;
