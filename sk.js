@@ -440,21 +440,21 @@ Object.assign(SKSH, {
   23: [['hat', 'h62crown', 96000, [['magmite', 20]]], ['cape', 'k62chain', 125000, [['chainward', 20]]], ['charm', 'c62coal', 140000, [['cinwyrm', 14], ['magmite', 12]]], ['outfit', 'o62ember', 230000, [['chainward', 24], ['cinwyrm', 18]]], ['wep', SKW2 + 3, 330000, [['chainward', 24], ['cinwyrm', 22], ['aurelan', 2]]], ['skin', 'sk62king', 240000, [['cinwyrm', 22], ['aurelan', 3]]], ['pet', 'kilnsal', 360000, [['magmite', 30], ['aurelan', 5]]]],
 });
 // ---------- ชาวเมือง ----------
-{ const N = (id, as, n, role, dx, dz, look) => ({ id, as, n, role, x: dx * .94, z: 952 + dz * .94, look, t2: 1, tw: 19 });
+{ const N = (id, as, n, role, dx, dz, look) => ({ id, as, n, role, x: dx, z: 952 + dz, look, t2: 1, tw: 19 });
   NPCS.push(
-    N('e_smith', 'smith', 'ช่างถ่าน', 'อาวุธ / สกิน / ตีบวก', -24.6, -22.2, LK('m', 'mohawk', '#c8482a', '#a56b45', '#ff9a3a', { b: 'jacket', c1: '#3a2f34', c2: '#ff8a3a', c3: '#5a4a48' }, 'goggles', { wp: 'wrench', wc: '#ff8a3a' })),
-    N('e_tailor', 'tailor', 'แม่ผ้าคลุม', 'ชุดและหมวก', -11.8, -29, LK('f', 'long', '#8a2a3a', '#eab88f', '#c23a5e', { b: 'gown', c1: '#7a1f34', c2: '#f0c050', c3: '#f6ead0' }, 'h62mask')),
-    N('e_moon', 'moon', 'หมอทราย', 'เครื่องราง', 11.8, -29, LK('m', 'long', '#e9e6f2', '#70452e', '#d18a1e', { b: 'robe', c1: '#3a3a78', c2: '#ffc84a', c3: '#e8d8b0' }, 0, { wp: 'staff', wc: '#ffc84a' })),
-    N('e_salon', 'salon', 'คุณหน้ากาก', 'แต่งตัวละคร / พาหนะ', 24.6, -22.2, LK('f', 'hime', '#f0d8a0', '#ffe6d3', '#8a45d8', { b: 'dress', c1: '#fff4e4', c2: '#e8b040', c3: '#c87a8a' }, 'h62mask')),
-    N('e_bank', 'bank', 'เฒ่าโล่ทอง', 'ฝาก-ถอนของ', 34, 0, LK('m', 'slick', '#c9c2d6', '#eab88f', '#3a2a3c', { b: 'armor', c1: '#c8a050', c2: '#fff0b0', c3: '#5a3a2a' }, 0)),
-    N('e_chef', 'chef', 'ป้าหม้อเหล็ก', 'สตูหม้อใหญ่', 24.6, 22.2, LK('f', 'topknot', '#6b4128', '#cf9468', '#2fa36b', { b: 'barista', c1: '#f4e4c8', c2: '#a8482a', c3: '#5a3a2a' }, 0)),
-    N('e_load', 'load', 'เซอร์หลับใน', 'โรงพักอัศวิน', 11.8, 29, LK('m', 'short', '#d8b070', '#ffe6d3', '#4a7bf0', { b: 'armor', c1: '#b8bccc', c2: '#c8a050', c3: '#a83a34' }, 'h62helm')),
-    N('e_trainer', 'trainer', 'ครูประจำสาย', 'สอนสกิล / จุติ', -11.8, 29, null),
-    N('e_pot', 'pot', 'ยายยางไม้', 'ขายยา / รับซื้อวัตถุดิบ', -24.6, 22.2, LK('f', 'bob', '#e9e6f2', '#cf9468', '#d18a1e', { b: 'robe', c1: '#6a7a3a', c2: '#ffc04a', c3: '#4a3a24' }, 'h62twig')),
-    N('e_board', 'board', 'พรานเขาหัก', 'ใบล่าค่าหัว (ทำซ้ำได้)', -34, 0, LK('m', 'dread', '#3a2a24', '#70452e', '#2fa36b', { b: 'viking', c1: '#5a4a3a', c2: '#c8a878', c3: '#8a3a2a' }, 0, { wp: 'gun', wc: '#ff9a4a' })),
-    N('warp3', 'warp', 'น้องเถ้า', 'วาร์ปไปทุกที่', 9, 13, LK('f', 'twin', '#c8c4d0', '#ffe6d3', '#ff8a3a', { b: 'robe', c1: '#4a4450', c2: '#ff9a3a', c3: '#e8d8b0', cape: '#6a5a5a' }, 'halo', { wp: 'staff', wc: '#ff9a3a' })),
-    N('evara', 0, 'เอวารา', 'ผู้สำเร็จราชการนครเถ้าทอง', 0, -54, LK('f', 'long', '#f4e4b8', '#ffe6d3', '#d18a1e', { b: 'goldp', c1: '#f4ead0', c2: '#d89a2a', c3: '#b8862a', cape: '#8a2a34' }, 'h62twig', { wp: 'staff', wc: '#ffd86a' })),
-    N('coach3', 0, 'สารถีไร้หน้า', 'รถม้าโครงกระดูก สถานีปลายทาง', -8, 70, LK('m', 'short', '#2a2430', '#b9a7e6', '#5fd8ff', { b: 'coat', c1: '#2a2430', c2: '#8ab8ff', c3: '#4a3a4a', cape: '#1c1824' }, 'h62crow')));
+    N('e_smith', 'smith', 'ช่างถ่าน', 'อาวุธ / สกิน / ตีบวก', -20.0, 38.5, LK('m', 'mohawk', '#c8482a', '#a56b45', '#ff9a3a', { b: 'jacket', c1: '#3a2f34', c2: '#ff8a3a', c3: '#5a4a48' }, 'goggles', { wp: 'wrench', wc: '#ff8a3a' })),
+    N('e_tailor', 'tailor', 'แม่ผ้าคลุม', 'ชุดและหมวก', -27.4, -5.0, LK('f', 'long', '#8a2a3a', '#eab88f', '#c23a5e', { b: 'gown', c1: '#7a1f34', c2: '#f0c050', c3: '#f6ead0' }, 'h62mask')),
+    N('e_moon', 'moon', 'หมอทราย', 'เครื่องราง', 28.0, -44.0, LK('m', 'long', '#e9e6f2', '#70452e', '#d18a1e', { b: 'robe', c1: '#3a3a78', c2: '#ffc84a', c3: '#e8d8b0' }, 0, { wp: 'staff', wc: '#ffc84a' })),
+    N('e_salon', 'salon', 'คุณหน้ากาก', 'แต่งตัวละคร / พาหนะ', -28.0, -44.0, LK('f', 'hime', '#f0d8a0', '#ffe6d3', '#8a45d8', { b: 'dress', c1: '#fff4e4', c2: '#e8b040', c3: '#c87a8a' }, 'h62mask')),
+    N('e_bank', 'bank', 'เฒ่าโล่ทอง', 'ฝาก-ถอนของ', 27.4, -5.0, LK('m', 'slick', '#c9c2d6', '#eab88f', '#3a2a3c', { b: 'armor', c1: '#c8a050', c2: '#fff0b0', c3: '#5a3a2a' }, 0)),
+    N('e_chef', 'chef', 'ป้าหม้อเหล็ก', 'สตูหม้อใหญ่', 20.0, 39.5, LK('f', 'topknot', '#6b4128', '#cf9468', '#2fa36b', { b: 'barista', c1: '#f4e4c8', c2: '#a8482a', c3: '#5a3a2a' }, 0)),
+    N('e_load', 'load', 'เซอร์หลับใน', 'โรงพักอัศวิน', 20.0, 51.6, LK('m', 'short', '#d8b070', '#ffe6d3', '#4a7bf0', { b: 'armor', c1: '#b8bccc', c2: '#c8a050', c3: '#a83a34' }, 'h62helm')),
+    N('e_trainer', 'trainer', 'ครูประจำสาย', 'สอนสกิล / จุติ', 27.4, 4.2, null),
+    N('e_pot', 'pot', 'ยายยางไม้', 'ขายยา / รับซื้อวัตถุดิบ', -20.0, 50.6, LK('f', 'bob', '#e9e6f2', '#cf9468', '#d18a1e', { b: 'robe', c1: '#6a7a3a', c2: '#ffc04a', c3: '#4a3a24' }, 'h62twig')),
+    N('e_board', 'board', 'พรานเขาหัก', 'ใบล่าค่าหัว (ทำซ้ำได้)', -27.4, 4.2, LK('m', 'dread', '#3a2a24', '#70452e', '#2fa36b', { b: 'viking', c1: '#5a4a3a', c2: '#c8a878', c3: '#8a3a2a' }, 0, { wp: 'gun', wc: '#ff9a4a' })),
+    N('warp3', 'warp', 'น้องเถ้า', 'วาร์ปไปทุกที่', 9.0, 13.0, LK('f', 'twin', '#c8c4d0', '#ffe6d3', '#ff8a3a', { b: 'robe', c1: '#4a4450', c2: '#ff9a3a', c3: '#e8d8b0', cape: '#6a5a5a' }, 'halo', { wp: 'staff', wc: '#ff9a3a' })),
+    N('evara', 0, 'เอวารา', 'ผู้สำเร็จราชการนครเถ้าทอง', 3.0, -55.0, LK('f', 'long', '#f4e4b8', '#ffe6d3', '#d18a1e', { b: 'goldp', c1: '#f4ead0', c2: '#d89a2a', c3: '#b8862a', cape: '#8a2a34' }, 'h62twig', { wp: 'staff', wc: '#ffd86a' })),
+    N('coach3', 0, 'สารถีไร้หน้า', 'รถม้าโครงกระดูก สถานีปลายทาง', -7.5, 66.0, LK('m', 'short', '#2a2430', '#b9a7e6', '#5fd8ff', { b: 'coat', c1: '#2a2430', c2: '#8ab8ff', c3: '#4a3a4a', cape: '#1c1824' }, 'h62crow')));
   NPCS.push({ id: 'coach1', n: 'สารถีไร้หน้า', role: 'รถม้าโครงกระดูกไปนครเถ้าทอง', x: 9.6, z: 93, look: NPCS[NPCS.length - 1].look });
   const Z = (id, zi, n, role, dx, dz, look) => ({ id, n, role, x: ZONES[zi].x + dx, z: ZONES[zi].z + dz, look, mg: zi });
   NPCS.push(
@@ -560,21 +560,21 @@ Object.assign(SKSH, {
   28: [['hat', 'h64angl', 115000, [['abangler', 20]]], ['cape', 'k64tail', 150000, [['glasseel', 22]]], ['charm', 'c64hush', 165000, [['deepsuit', 16], ['abangler', 12]]], ['outfit', 'o64abyss', 270000, [['glasseel', 26], ['deepsuit', 18]]], ['wep', SKW3 + 3, 380000, [['deepsuit', 24], ['abangler', 24], ['nerissa', 2]]], ['skin', 'sk64levi', 280000, [['glasseel', 24], ['nerissa', 3]]], ['pet', 'babylevi', 420000, [['abangler', 32], ['nerissa', 5]]]],
 });
 // ---------- ชาวเมือง ----------
-{ const N = (id, as, n, role, dx, dz, look) => ({ id, as, n, role, x: 752 + dx * .94, z: 952 + dz * .94, look, t2: 1, tw: 24 });
+{ const N = (id, as, n, role, dx, dz, look) => ({ id, as, n, role, x: 752 + dx, z: 952 + dz, look, t2: 1, tw: 24 });
   NPCS.push(
-    N('u_smith', 'smith', 'ป้าเตาแก้ว', 'อาวุธ / สกิน / ตีบวก', -24.6, -22.2, LK('f', 'topknot', '#ff9a5a', '#a56b45', '#ff9a3a', { b: 'blow64', c1: '#2a5a7a', c2: '#ffb05a', c3: '#d8f4ff' }, 'goggles', { wp: 'wrench', wc: '#ffb05a' })),
-    N('u_tailor', 'tailor', 'มาดามฟอง', 'ชุดและหมวก', -11.8, -29, LK('f', 'wavy', '#8ae8f0', '#ffe6d3', '#2fa3a3', { b: 'pearl64', c1: '#fff6f0', c2: '#8ad8e8', c3: '#f0b8c8' }, 'h64shell')),
-    N('u_moon', 'moon', 'ปู่มุกจันทร์', 'เครื่องราง', 11.8, -29, LK('m', 'long', '#e9e6f2', '#cf9468', '#8a45d8', { b: 'robe', c1: '#3a3a88', c2: '#c8f4ff', c3: '#f0b8c8' }, 0, { wp: 'staff', wc: '#c8f4ff' })),
-    N('u_salon', 'salon', 'คุณนวลหอย', 'แต่งตัวละคร / พาหนะ', 24.6, -22.2, LK('f', 'hime', '#f0b8c8', '#ffe6d3', '#c23a5e', { b: 'dress', c1: '#ffd8e0', c2: '#8ad8e8', c3: '#fff6f0' }, 'h64coral')),
-    N('u_bank', 'bank', 'ท่านปูเก็บทรัพย์', 'ฝาก-ถอนของ', 34, 0, LK('m', 'slick', '#c8482a', '#eab88f', '#3a2a3c', { b: 'suit', c1: '#a83a34', c2: '#ffd86a', c3: '#fff0dc' }, 0)),
-    N('u_chef', 'chef', 'เชฟหมึกแปดมือ', 'ซุปทะเลร้อน ๆ', 24.6, 22.2, LK('m', 'mohawk', '#a05ad0', '#b9a7e6', '#5fd8ff', { b: 'barista', c1: '#fff6f0', c2: '#3a8aa8', c3: '#2a3a5a' }, 0)),
-    N('u_load', 'load', 'น้องเกลียวคลื่น', 'หอพักหอยสังข์', 11.8, 29, LK('m', 'curly', '#f0d8a0', '#ffe6d3', '#4a7bf0', { b: 'hoodie', c1: '#5ac8d8', c2: '#fff6f0', c3: '#2a5a7a' }, 0)),
-    N('u_trainer', 'trainer', 'ครูประจำสาย', 'สอนสกิล / จุติ', -11.8, 29, null),
-    N('u_pot', 'pot', 'หมอพะยูน', 'ขายยา / รับซื้อวัตถุดิบ', -24.6, 22.2, LK('f', 'bob', '#7a8aa8', '#cf9468', '#2fa36b', { b: 'robe', c1: '#8ab0c8', c2: '#c8f4e0', c3: '#4a6a7a' }, 0)),
-    N('u_board', 'board', 'พรานฉมวก', 'ใบล่าค่าหัว (ทำซ้ำได้)', -34, 0, LK('m', 'dread', '#2a3a4a', '#70452e', '#4a7bf0', { b: 'capt64', c1: '#2f5a4a', c2: '#e8c070', c3: '#8af0e0' }, 0, { wp: 'gun', wc: '#7af0e0' })),
-    N('warp4', 'warp', 'น้องฟอง', 'วาร์ปไปทุกที่', 9, 13, LK('f', 'twin', '#8af0ff', '#ffe6d3', '#4a7bf0', { b: 'robe', c1: '#2a6a9a', c2: '#6fe8ff', c3: '#e8fbff', cape: '#1c4a7a' }, 'halo', { wp: 'staff', wc: '#6fe8ff' })),
-    N('lumis', 0, 'ลูมิส', 'ผู้ดูแลประภาคารแก้ว', 0, -54, LK('f', 'long', '#e8fbff', '#ffe6d3', '#4a7bf0', { b: 'pearl64', c1: '#e8f8ff', c2: '#3aa8d8', c3: '#ffd86a', cape: '#1c5a8a' }, 'h64coral', { wp: 'staff', wc: '#8af0ff' })),
-    N('sub4', 0, 'กัปตันไข่มุก', 'เรือดำน้ำแก้ว ท่าปลายทาง', -8, 70, LK('f', 'braid', '#f0f4ff', '#cf9468', '#2fa3a3', { b: 'capt64', c1: '#24507a', c2: '#ffd86a', c3: '#8af0e0', cape: '#143a5a' }, 'h64tric')));
+    N('u_smith', 'smith', 'ป้าเตาแก้ว', 'อาวุธ / สกิน / ตีบวก', 63.8, -31.2, LK('f', 'topknot', '#ff9a5a', '#a56b45', '#ff9a3a', { b: 'blow64', c1: '#2a5a7a', c2: '#ffb05a', c3: '#d8f4ff' }, 'goggles', { wp: 'wrench', wc: '#ffb05a' })),
+    N('u_tailor', 'tailor', 'มาดามฟอง', 'ชุดและหมวก', 19.8, 25.3, LK('f', 'wavy', '#8ae8f0', '#ffe6d3', '#2fa3a3', { b: 'pearl64', c1: '#fff6f0', c2: '#8ad8e8', c3: '#f0b8c8' }, 'h64shell')),
+    N('u_moon', 'moon', 'ปู่มุกจันทร์', 'เครื่องราง', -37.3, -22.0, LK('m', 'long', '#e9e6f2', '#cf9468', '#8a45d8', { b: 'robe', c1: '#3a3a88', c2: '#c8f4ff', c3: '#f0b8c8' }, 0, { wp: 'staff', wc: '#c8f4ff' })),
+    N('u_salon', 'salon', 'คุณนวลหอย', 'แต่งตัวละคร / พาหนะ', 20.0, -1.2, LK('f', 'hime', '#f0b8c8', '#ffe6d3', '#c23a5e', { b: 'dress', c1: '#ffd8e0', c2: '#8ad8e8', c3: '#fff6f0' }, 'h64coral')),
+    N('u_bank', 'bank', 'ท่านปูเก็บทรัพย์', 'ฝาก-ถอนของ', 26.2, 17.4, LK('m', 'slick', '#c8482a', '#eab88f', '#3a2a3c', { b: 'suit', c1: '#a83a34', c2: '#ffd86a', c3: '#fff0dc' }, 0)),
+    N('u_chef', 'chef', 'เชฟหมึกแปดมือ', 'ซุปทะเลร้อน ๆ', -3.1, 62.6, LK('m', 'mohawk', '#a05ad0', '#b9a7e6', '#5fd8ff', { b: 'barista', c1: '#fff6f0', c2: '#3a8aa8', c3: '#2a3a5a' }, 0)),
+    N('u_load', 'load', 'น้องเกลียวคลื่น', 'หอพักหอยสังข์', -58.2, 26.9, LK('m', 'curly', '#f0d8a0', '#ffe6d3', '#4a7bf0', { b: 'hoodie', c1: '#5ac8d8', c2: '#fff6f0', c3: '#2a5a7a' }, 0)),
+    N('u_trainer', 'trainer', 'ครูประจำสาย', 'สอนสกิล / จุติ', 68.3, -23.8, null),
+    N('u_pot', 'pot', 'หมอพะยูน', 'ขายยา / รับซื้อวัตถุดิบ', -53.6, 32.8, LK('f', 'bob', '#7a8aa8', '#cf9468', '#2fa36b', { b: 'robe', c1: '#8ab0c8', c2: '#c8f4e0', c3: '#4a6a7a' }, 0)),
+    N('u_board', 'board', 'พรานฉมวก', 'ใบล่าค่าหัว (ทำซ้ำได้)', -16.5, 63.7, LK('m', 'dread', '#2a3a4a', '#70452e', '#4a7bf0', { b: 'capt64', c1: '#2f5a4a', c2: '#e8c070', c3: '#8af0e0' }, 0, { wp: 'gun', wc: '#7af0e0' })),
+    N('warp4', 'warp', 'น้องฟอง', 'วาร์ปไปทุกที่', 6.0, 20.4, LK('f', 'twin', '#8af0ff', '#ffe6d3', '#4a7bf0', { b: 'robe', c1: '#2a6a9a', c2: '#6fe8ff', c3: '#e8fbff', cape: '#1c4a7a' }, 'halo', { wp: 'staff', wc: '#6fe8ff' })),
+    N('lumis', 0, 'ลูมิส', 'ผู้ดูแลประภาคารแก้ว', 3.0, -52.6, LK('f', 'long', '#e8fbff', '#ffe6d3', '#4a7bf0', { b: 'pearl64', c1: '#e8f8ff', c2: '#3aa8d8', c3: '#ffd86a', cape: '#1c5a8a' }, 'h64coral', { wp: 'staff', wc: '#8af0ff' })),
+    N('sub4', 0, 'กัปตันไข่มุก', 'เรือดำน้ำแก้ว ท่าปลายทาง', -6.0, 66.0, LK('f', 'braid', '#f0f4ff', '#cf9468', '#2fa3a3', { b: 'capt64', c1: '#24507a', c2: '#ffd86a', c3: '#8af0e0', cape: '#143a5a' }, 'h64tric')));
   NPCS.push({ id: 'sub1', n: 'กัปตันไข่มุก', role: 'เรือดำน้ำแก้วไปนครแก้วใต้คลื่น', x: -15, z: 94.5, look: NPCS[NPCS.length - 1].look });
   const Z = (id, zi, n, role, dx, dz, look) => ({ id, n, role, x: ZONES[zi].x + dx, z: ZONES[zi].z + dz, look, mg: zi });
   NPCS.push(
