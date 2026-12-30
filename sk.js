@@ -628,3 +628,53 @@ ROOMS.push({ id: 'vesper', boss: 1, nt: 1, n: 'ห้องที่พับก
   WSKIN.sk65dig = { r: 4, n: 'X Marks the Spot', price: 0, src: TM, c: '#c8344a', m: '#a8b8c8', c2: '#e8b84a', o: 'dig65', d: 'แผนที่บอกทาง เข็มทิศบอกทิศ ส่วนพลั่วบอกให้เหนื่อย', nw: 65, ex: 1 };
   EXD.vesper = [['h', 'h65night'], ['k', 'k65fold'], ['s', 'sk65fold']]; EXD.tmap = [['h', 'h65map'], ['k', 'k65dig'], ['s', 'sk65dig']]; }
 /*/CDAT65*/
+/*CDAT67*/
+// ================= VER 67: ร้านแต่ละเมืองขายของของตัวเอง =================
+// ของเดิมย้ายร้านตามเลเวลและธีม (ชื่อร้านใน src คือร้านที่ขาย ตาราง LMZ ใน game.js บอกว่าร้านนั้นอยู่เมืองไหน)
+{ const T = [['ร้านมาดามลูม', LOOM2, LOOM3, LOOM4], ['ร้านยายจันทร์', 'หอดูดาวแม่หมอเที่ยงวัน', 'หอนาฬิกาทราย', 'หอไข่มุกพยากรณ์']], band = l => l < 40 ? 0 : l < 60 ? 1 : l < 80 ? 2 : 3;
+  for (const O of [OUTFITS, HATS, CAPES]) for (const k in O) { const o = O[k]; if (o.price && o.src === T[0][0]) o.src = T[0][band(o.lv)]; }
+  for (const k in CHARMS) { const o = CHARMS[k]; if (o.price && o.src === T[1][0]) o.src = T[1][o.lv < 36 ? 0 : o.lv < 60 ? 1 : o.lv < 80 ? 2 : 3]; }
+  const put = (O, src, ks) => { for (const k of ks.split(' ')) if (O[k]) O[k].src = src; };
+  put(WSKIN, 'โรงตีเหล็กช่างปีกเหล็ก', 'ocean skhoney skpea winterc moonr starw solarf'); put(WSKIN, 'โรงหลอมปากสิงห์', 'gilded crimson skgrave skhalo voidt inkd'); put(WSKIN, 'โรงเป่าแก้ว', 'skanchor jade dragonj');
+  put(MTS, 'สตูดิโอพี่ลอน', 'surf cloud carou'); put(MTS, 'บ้านหน้ากากทอง', 'gecko fox dragon'); put(MTS, 'บ้านหอยเชลล์', 'koi ship whale'); }
+// ของใหม่ VER 67: ผ้าคลุมและหมวกที่ขยับได้ เรืองแสงได้ แต่ละเมืองมีของตัวเอง
+Object.assign(CAPES, {
+  c67glitch: CP('Signal Loss Cape', 3, 22, 6, 12000, 'ร้านมาดามลูม', '#16203a', '#3ff2ff', 'glitch67', { spd: .04 }, 'ผ้าคลุมที่โหลดไม่ครบ เศษสัญญาณกะพริบรอบตัวตลอดเวลา'),
+  c67fate: CP('Orbit of Fate', 4, 30, 9, 26000, 'ร้านมาดามลูม', '#3a2470', '#ffd76a', 'fate67', { crit: .03 }, 'ไพ่หกใบโคจรรอบตัว เปิดใบไหนก็ได้ใบเดิม'),
+  c67eclipse: CP('Eclipse Halo', 4, 46, 13, 62000, LOOM2, '#140a26', '#ffc860', 'eclipse67', { atk: .04, mpr: .1 }, 'ดวงอาทิตย์ดับลอยอยู่หลังไหล่ แสงขอบหมุนช้าๆ'),
+  c67seraph: CP('Sixfold Seraph Wings', 5, 56, 17, 98000, LOOM2, '#fff6dc', '#f0c04a', 'seraph67', { heal: .06, spd: .04 }, 'ปีกหกข้างกระพือไม่พร้อมกัน เดินเร็วยิ่งกระพือแรง'),
+  c67wisp: CP('Soulfire Mantle', 4, 62, 19, 125000, LOOM3, '#1c2440', '#5fd0ff', 'wisp67', { atk: .05, leech: .01 }, 'เปลวไฟวิญญาณสีฟ้าลอยขึ้นจากไหล่ ไม่ร้อน แต่หนาว'),
+  c67sigil: CP('Ashen Rune Sigil', 4, 68, 21, 160000, LOOM3, '#4a3a38', '#ff8a5a', 'sigil67', { cdr: .04, atk: .03 }, 'วงอักขระสองชั้นหมุนสวนทางกันอยู่กลางหลัง'),
+  c67shade: CP('Guardian Shade', 5, 74, 23, 230000, LOOM3, '#2a1648', '#c08aff', 'shade67', { def: .04, hp: .05 }, 'เงาผู้พิทักษ์ยืนซ้อนอยู่ข้างหลัง ตาเรืองแสงตอนเราไม่ได้มอง'),
+  c67voidw: CP('Void Drake Wings', 5, 78, 24, 290000, LOOM3, '#2a1648', '#e9a8ff', 'voidw67', { atk: .06, crit: .02 }, 'ปีกมังกรจากรอยแยก เส้นเลือดบนปีกเรืองแสงสีม่วง'),
+  c67fin: CP('Glass Fin Sails', 4, 82, 26, 360000, LOOM4, '#8fe8ff', '#ffffff', 'fin67', { spd: .05, mpr: .2 }, 'ครีบแก้วใสสี่แฉกโบกตามน้ำ มีฟองลอยตามหลัง'),
+  c67flag: CP('Tidebreaker Banner', 5, 88, 28, 480000, LOOM4, '#0f4a5c', '#ffd76a', 'flag67', { atk: .05, buff: .05 }, 'ธงเรือสมอทองปักหลัง โบกสะบัดตลอดแม้อยู่ใต้น้ำ')
+});
+Object.assign(HATS, {
+  h67holo: HT('Hologram Crown', 3, 26, 9, 12000, 'ร้านมาดามลูม', 'hk_holo67', 'มงกุฎแสงห้าแฉกลอยเหนือหัว ไฟดับเมื่อไหร่ก็หายเมื่อนั้น'),
+  h67card: HT("Dealer's Crooked Hat", 3, 32, 11, 19000, 'ร้านมาดามลูม', 'hk_card67', 'หมวกทรงสูงเอียงๆ ของเจ้ามือ มีไพ่ใบสำคัญเสียบไว้'),
+  h67wing: HT('Skywing Helm', 4, 48, 19, 60000, LOOM2, 'hk_wing67', 'หมวกเกราะทองติดปีกขนนก ปลายปีกเป็นประกาย'),
+  h67sunr: HT('Sunray Circlet', 4, 54, 21, 78000, LOOM2, 'hk_sunr67', 'รัดเกล้ารัศมีอาทิตย์ แสงหมุนอยู่หลังหัว'),
+  h67horn: HT('Cinderhorn Helm', 4, 62, 26, 120000, LOOM3, 'hk_horn67', 'หมวกเหล็กปิดหน้า เขาคู่ติดไฟตลอดเวลา'),
+  h67cowl: HT('Hollow Cowl', 4, 68, 28, 150000, LOOM3, 'hk_cowl67', 'ฮู้ดที่มองเข้าไปเห็นแต่ความมืดกับตาเรืองแสงสองดวง'),
+  h67rune: HT('Runelord Crest', 5, 76, 32, 240000, LOOM3, 'hk_rune67', 'หมวกยอดทองของเจ้าแห่งอักขระ ตราแดงกลางหน้าผากหมุนไม่หยุด'),
+  h67krak: HT('Kraken Crest Helm', 4, 82, 36, 370000, LOOM4, 'hk_krak67', 'หมวกเกราะมีหนวดคราเคนม้วนอยู่บนยอด ปุ่มดูดเรืองแสงเป็นจังหวะ'),
+  h67manta: HT('Manta Ray Hood', 5, 88, 38, 470000, LOOM4, 'hk_manta67', 'กระเบนราหูเกาะหัว จุดบนปีกเรืองแสงทีละจุด')
+});
+Object.assign(WSKIN, {
+  sk67rev: { n: 'Rev Chainblade', price: 60000, src: 'ร้านค้า', c: '#ff5a2a', c2: '#ffe27a', m: '#3a3f4a', o: 'flame', d: 'เครื่องยนต์ติดด้าม ฟันเลื่อยวิ่งรอบใบ ควันพ่นตลอดเวลา', nw: 67 },
+  sk67flag: { n: 'Ashflag Reaper', price: 210000, src: 'โรงหลอมปากสิงห์', c: '#c0283a', c2: '#ffd76a', m: '#2a2630', o: 'crown62', d: 'ธงศึกขาดวิ่นของกองทัพที่ไม่ยอมแพ้ ผูกไว้กับคมเหล็กดำ', nw: 67 },
+  sk67lure: { n: 'Abyss Lantern', price: 260000, src: 'โรงเป่าแก้ว', c: '#7ff0ff', c2: '#fff6a0', m: '#16305a', o: 'levi64', d: 'ปลาตกเบ็ดก้นเหวคาบอาวุธไว้ ตะเกียงบนหัวแกว่งล่อเหยื่อ', nw: 67 }
+});
+Object.assign(CHARMS, {
+  ch67vial: CH('Stormglass Vial', 3, 44, { spd: .06, crit: .04 }, 66000, 'หอดูดาวแม่หมอเที่ยงวัน', 'flask', 'พายุลูกเล็กหมุนอยู่ในขวด เขย่าแล้วฟ้าแลบ'),
+  ch67anch: CH('Cloud Anchor', 3, 52, { def: .05, hp: .05 }, 98000, 'หอดูดาวแม่หมอเที่ยงวัน', 'shield', 'สมอที่ทิ้งลงบนเมฆแล้วไม่หลุด'),
+  ch67bell: CH('Cinder Bell Chime', 4, 66, { def: .05, hp: .07 }, 220000, 'หอนาฬิกาทราย', 'bell', 'เศษระฆังยักษ์ที่แตก เคาะแล้วยังอุ่น'),
+  ch67root: CH('Gilded Root Knot', 4, 72, { heal: .1, mpr: .3 }, 280000, 'หอนาฬิกาทราย', 'leaf', 'ปมรากไม้ทองที่ยังไม่ไหม้ งอกเพิ่มปีละปม'),
+  ch67coin: CH('Oathkeeper Coin', 4, 76, { atk: .07, leech: .015 }, 330000, 'หอนาฬิกาทราย', 'gem', 'เหรียญคำสาบานของอัศวินเถ้า หัวก้อยออกหัวเสมอ'),
+  ch67pearl: CH('Tidecaller Pearl', 4, 82, { mpr: .5, cdr: .06 }, 420000, 'หอไข่มุกพยากรณ์', 'drop', 'ไข่มุกที่ได้ยินเสียงน้ำขึ้นน้ำลงอยู่ข้างใน'),
+  ch67scale: CH('Leviathan Scale', 5, 86, { def: .07, hp: .09 }, 500000, 'หอไข่มุกพยากรณ์', 'shield', 'เกล็ดเดียวก็หนักเท่าโล่ทั้งใบ'),
+  ch67shell: CH('Siren Shell Whistle', 4, 88, { buff: .1, heal: .1 }, 520000, 'หอไข่มุกพยากรณ์', 'note', 'เป่าแล้วเพื่อนทั้งทีมฮึดขึ้น ปลาก็ว่ายมาฟัง'),
+  ch67comp: CH('Abyss Compass', 5, 92, { crit: .08, spd: .05 }, 600000, 'หอไข่มุกพยากรณ์', 'gear', 'เข็มชี้ลงล่างเสมอ ยิ่งลึกยิ่งแม่น')
+});
+/*/CDAT67*/
