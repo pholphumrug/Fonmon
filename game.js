@@ -1,6 +1,6 @@
 // ตัวเกม: สร้างตัวละคร เดิน ต่อสู้ ดรอป เควส ร้านค้า
 (() => {
-  const $ = i => document.getElementById(i), T = THREE, VER = '30 ธ.ค. 2569 · 71', rnd = FX.rnd, pick = a => a[Math.random() * a.length | 0], esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';'), clamp = (v, a, b) => Math.min(b, Math.max(a, v)), W = World;
+  const $ = i => document.getElementById(i), T = THREE, VER = '30 ธ.ค. 2569 · 72', rnd = FX.rnd, pick = a => a[Math.random() * a.length | 0], esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';'), clamp = (v, a, b) => Math.min(b, Math.max(a, v)), W = World;
   let KEY = 'neon-arcana-1', SLOT = 0, TI = null, TV = null; const KEY0 = KEY;
   const DM = {ninja: [1, .8, .8], dread: [1, .8, .8], aegis: [0.92, 0.634, 0.806], magepunk: [1.06, 0.981, 0.79], wizard: [1.09, 0.719, 0.739], witch: [0.92, 0.861, 0.67], priest: [0.74, 0.842, 1.029], technomancer: [1.0, 0.76, 0.74], runeblade: [0.84, 1.044, 0.736], necro: [0.91, 0.82, 0.72], hexslinger: [.96, 0.89, 0.814], chrono: [0.87, 0.924, 0.702], alchemist: [.82, 0.673, 0.777], synthbard: [0.67, 0.503, 0.742], druid: [0.73, 0.782, 0.682]}, fresh = () => ({ v: 2, bv: 2, name: '', g: 'f', hair: 'long', hc: HAIRC[6], skin: SKINS[1], eye: EYEC[1], /*EYE*/ es: 'std', cl: 'magepunk', ch: true, outfit: null, hat: null, wOwn: {}, wT: 0, plus: 0, gold: 200, core: 0, inv: {}, hpP: 5, mpP: 5, outs: [], hats: [], lv: 1, exp: 0, q: 0, qn: 0, bty: null, seen: [0], kills: {}, box: {}, x: 0, z: 9, hp: 0, mp: 0,
     ws: null, wsk: [], outL: null, hatL: null, aura: true, chs: [], ch2: [null, null], bar: {}, learn: {}, br: {}, side: {}, tr: null, adv: null, trk: 'main', food: null, pt: [], ptT: 0, bank: null, bagX: 0, keys: {}, wv: 4, st: {}, day: null, ac: [], ti: null, tut: 0, gfx: 'auto', qv: 2, dq: null, sid: null, at: 0, rv: 0, zok: [], noask: 0, asO: 0, asC: 0, tm: 0, rgm: 0, cry: [], lore: [], race: {}, brw: 1, cape: null, capes: [], capeL: null, bp: {}, twc: 0, twp: 0, twn: 0, twR: [], mb: 0, mts: [], mt: null, srt: 'ty', cb: 1, mg: 1, cdx: {}, cdm: 0, n21: 1, n22: 1, n23: 1, xh: 1 });
@@ -65,7 +65,7 @@
     if (!all && me.v?.more) return; if (all || (lzT += 1) % 6 === 0) { const l = []; for (const a of [npcs, folk, mobs, rpl]) for (const e of a) if (e.v && e.v.mk) { const d = Math.hypot(e.x - me.x, e.z - me.z); if (d < (all ? 46 : 92)) l.push([d, e.v]); } l.sort((a, b) => a[0] - b[0]); lzL = l; }
     if (all) { for (const [, v] of lzL) lzUp(v); lzL = []; return; } if (!lzJ && !lzL.length) return; const t0 = performance.now(), cap = lzL.length && lzL[0][0] < 30 ? 6 : 3; let n = 0;
     do { if (lzJ) { if (!lzJ.j.step()) { lzJ.f.set?.(lzJ.j.c); if (lzJ.v.mk === lzJ.f) lzUp(lzJ.v); lzJ = null; } continue; } const it = lzL.shift(); if (!it) break; const v = it[1], f = v.mk; if (!f) continue; if (f.job && !f.ok?.()) lzJ = { v, f, j: f.job() }; else { lzUp(v); if (++n > 3) break; } } while (performance.now() - t0 < cap); }
-  const frame = (e, c, r = 0, f = false) => { const w = 1 / e.v.cols; e.v.t.repeat.x = f ? -w : w; e.v.t.offset.set((c + (f ? 1 : 0)) * w, 1 - (r + 1) / e.v.rows); };
+  const frame = (e, c, r = 0, f = false) => { if (e.v.fm) [c, r] = e.v.fm(c, r); const w = 1 / e.v.cols; e.v.t.repeat.x = f ? -w : w; e.v.t.offset.set((c + (f ? 1 : 0)) * w, 1 - (r + 1) / e.v.rows); };
   let rm = -1, lrm = -1;
   const li = [0, 0, 0], tint = e => { W.lightAt(e.x, W.H(e.x, e.z) + 1, e.z, li); const k = FX.dim > 0 && e !== me ? .4 : 1, h = e.flash > 0 ? (e.m?.boss ? .55 : 2.2) : 0, c = e.v.s.material.color; c.setRGB(Math.min(1.5, .74 * ENV.tn[0] + li[0] * .28) * k + h, Math.min(1.5, .72 * ENV.tn[1] + li[1] * .28) * k + h, Math.min(1.5, .86 * ENV.tn[2] + li[2] * .28) * k + h); if (e.x > 652 && e.x < 760 && e.z < W.SKZ && !(h > 0)) c.multiplyScalar(.8 / Math.max(.8, (c.r + c.g + c.b) / 3)); if (e.stun > 0 || e.slow > 0) c.r *= .6; if (e.el) { c.r *= 1.5; c.g *= 1.18; c.b *= .5; } if (e.weak > 0) c.g *= .6; if (e.dark && !(h > 0)) { c.r *= .62; c.g *= .4; c.b *= 1.05; } };
   const seat = e => { const y = W.H(e.x, e.z); e.v.s.position.set(e.x, y + (e.fy || 0) + (e.hop || 0), e.z); e.v.d.position.set(e.x, y + .08, e.z); };
@@ -6695,6 +6695,25 @@ ${g ? '' : `<h3 class="s">${on ? 'คืนนี้มีคนเห็นแ�
   let gOK = Number.isFinite(P.gold) ? P.gold : 0; const gFix = () => { if (Number.isFinite(P.gold)) gOK = P.gold; else P.gold = gOK; };
   { const h0 = hud; hud = function () { gFix(); return h0(); }; const s0 = save; save = function () { gFix(); return s0(); };
     const e0 = enter; enter = function () { if (!P.gnf) { const bad = P.gnan || !Number.isFinite(P.gold) || chests.some(c => c.lv > 18 && P.box?.[c.id]); P.gnf = 1; delete P.gnan; if (bad) { const g = Math.max(60, P.lv) * 10000; P.gold = (Number.isFinite(P.gold) ? P.gold : 0) + g; FX.later(3, () => { Snd.p('coin'); toast(`ขอโทษนะ หีบสมบัติแดนใหม่ทำเครดิตเสีย คืนให้ ${g.toLocaleString()} เครดิตแล้ว`, gI, '#ffd75a'); }); } } gOK = Number.isFinite(P.gold) ? P.gold : 0; return e0(); }; }
+  // ทดลองตัวละครหน้าใหม่ (เปิดเฉพาะลิงก์ ?new=1 เห็นคนเดียว ไม่แตะเซฟ)  แผ่นภาพ 10x10: แถว 0-4 = 5 ทิศ เฟรม 0-9, แถว 5-9 = เฟรม 10-19
+  const NGON = /[?&]new=1\b/.test(location.search);
+  if (NGON) {
+    const NG = { im: {}, sh: {} }, ngD = { l: 0, d: 1 };
+    const ngLoad = s => { if (NG.im[s]) return; const i = NG.im[s] = new Image(); i.onload = () => { i.ok = 1; if (me.v && P && (P.g === 'f' ? 'f' : 'm') === s) skin(); }; i.src = `ng_${s}.webp?v=72`; };
+    // แผ่นย่อแบบเดิม 8x5 ให้รูปหน้าในหน้าต่างต่าง ๆ ใช้ต่อได้
+    const ngStd = s => NG.sh[s] ||= (() => { const c = Art.mk(288 * 8, 336 * 5), x = c.getContext('2d'), i = NG.im[s], w = i.width / 10, h = i.height / 10, k = 288 / 430, W1 = 508 * k, H1 = 490 * k; x.imageSmoothingQuality = 'high'; [0, 3, 5, 7, 9, 11, 13, 17].forEach((f, n) => { for (let d = 0; d < 5; d++) { x.save(); x.beginPath(); x.rect(n * 288, d * 336, 288, 336); x.clip(); x.drawImage(i, f % 10 * w, (d + (f > 9 ? 5 : 0)) * h, w, h, n * 288 + 144 - (148 + 106) * k, d * 336 + 322 - 468 * k, W1, H1); x.restore(); } }); c.rows = 5; return c; })();
+    const ngF = (c, r) => { if (me.at > ngD.l) ngD.d = me.at; ngD.l = me.at; let f = 0; const mv = c > 0 && c < 5;
+      if (me.dead) f = 18; else if (mv) f = 2 + (Math.floor((me.w || 0) * 2) % 8 + 8) % 8;
+      else if (c === 7) f = me.at > 0 && me.at > ngD.d * .65 ? 16 : 17;
+      else if (c > 4) { const u = me.at > 0 ? 1 - me.at / ngD.d : c === 5 ? 0 : .6; f = 10 + (u < .1 ? 0 : u < .2 ? 1 : u < .36 ? 2 : u < .54 ? 3 : u < .8 ? 4 : 5); }
+      else f = time % 3.7 < .13 ? 19 : (time * 1.5 | 0) % 2;
+      return [f % 10, r + (f > 9 ? 5 : 0)]; };
+    const s0 = skin; skin = function () { s0(); const s = P.g === 'f' ? 'f' : 'm'; ngLoad(s); const i = NG.im[s]; if (!i.ok) return; const cr = me.cr; me.v.t.dispose(); kill3(me); const c = NG['c' + s] ||= (() => { const q = Art.mk(i.width, i.height); q.getContext('2d').drawImage(i, 0, 0); return q; })();
+      if (meTex) meTex.dispose(); meTex = baseTex(c); me.v = spr(meTex, 10, 10, 3.2, 508 / 490, 22 / 490); me.v.d.scale.setScalar(1.62); me.v.fm = ngF; wfSet({}); me.sheet = ngStd(s); if (cr) me.cr = 0;
+      const x = $('mf').getContext('2d'); x.clearRect(0, 0, 200, 200); x.drawImage(me.sheet, 57, 18, 174, 174, 0, 0, x.canvas.width, x.canvas.height); };
+    const k0 = cfKeys; cfKeys = function (e) { return e === me && me.v?.fm ? [null, null, null] : k0(e); };
+    setTimeout(() => { NA.ng = NG; }, 0);
+  }
   // ================= VER 70: ของที่ต้องมีแรงค์เมือง (rq: [เมือง, แรงค์]) และยาพิเศษประจำเมือง =================
   const RQN = { 0: 'ตรอกนีออน', 14: 'เซเลสเทีย', 19: 'นครเถ้าทอง', 24: 'นครแก้วใต้คลื่น' };
   function rqOf(id) { const [t, k] = String(id).split(':'); return { o: OUTFITS, h: HATS, k: CAPES, s: WSKIN, v: MTS }[t]?.[k]?.rq || null; }
