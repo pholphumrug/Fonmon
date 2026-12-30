@@ -1,6 +1,6 @@
 // ตัวเกม: สร้างตัวละคร เดิน ต่อสู้ ดรอป เควส ร้านค้า
 (() => {
-  const $ = i => document.getElementById(i), T = THREE, VER = '30 ธ.ค. 2569 · 72', rnd = FX.rnd, pick = a => a[Math.random() * a.length | 0], esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';'), clamp = (v, a, b) => Math.min(b, Math.max(a, v)), W = World;
+  const $ = i => document.getElementById(i), T = THREE, VER = '30 ธ.ค. 2569 · 73', rnd = FX.rnd, pick = a => a[Math.random() * a.length | 0], esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';'), clamp = (v, a, b) => Math.min(b, Math.max(a, v)), W = World;
   let KEY = 'neon-arcana-1', SLOT = 0, TI = null, TV = null; const KEY0 = KEY;
   const DM = {ninja: [1, .8, .8], dread: [1, .8, .8], aegis: [0.92, 0.634, 0.806], magepunk: [1.06, 0.981, 0.79], wizard: [1.09, 0.719, 0.739], witch: [0.92, 0.861, 0.67], priest: [0.74, 0.842, 1.029], technomancer: [1.0, 0.76, 0.74], runeblade: [0.84, 1.044, 0.736], necro: [0.91, 0.82, 0.72], hexslinger: [.96, 0.89, 0.814], chrono: [0.87, 0.924, 0.702], alchemist: [.82, 0.673, 0.777], synthbard: [0.67, 0.503, 0.742], druid: [0.73, 0.782, 0.682]}, fresh = () => ({ v: 2, bv: 2, name: '', g: 'f', hair: 'long', hc: HAIRC[6], skin: SKINS[1], eye: EYEC[1], /*EYE*/ es: 'std', cl: 'magepunk', ch: true, outfit: null, hat: null, wOwn: {}, wT: 0, plus: 0, gold: 200, core: 0, inv: {}, hpP: 5, mpP: 5, outs: [], hats: [], lv: 1, exp: 0, q: 0, qn: 0, bty: null, seen: [0], kills: {}, box: {}, x: 0, z: 9, hp: 0, mp: 0,
     ws: null, wsk: [], outL: null, hatL: null, aura: true, chs: [], ch2: [null, null], bar: {}, learn: {}, br: {}, side: {}, tr: null, adv: null, trk: 'main', food: null, pt: [], ptT: 0, bank: null, bagX: 0, keys: {}, wv: 4, st: {}, day: null, ac: [], ti: null, tut: 0, gfx: 'auto', qv: 2, dq: null, sid: null, at: 0, rv: 0, zok: [], noask: 0, asO: 0, asC: 0, tm: 0, rgm: 0, cry: [], lore: [], race: {}, brw: 1, cape: null, capes: [], capeL: null, bp: {}, twc: 0, twp: 0, twn: 0, twR: [], mb: 0, mts: [], mt: null, srt: 'ty', cb: 1, mg: 1, cdx: {}, cdm: 0, n21: 1, n22: 1, n23: 1, xh: 1 });
@@ -6699,9 +6699,9 @@ ${g ? '' : `<h3 class="s">${on ? 'คืนนี้มีคนเห็นแ�
   const NGON = /[?&]new=1\b/.test(location.search);
   if (NGON) {
     const NG = { im: {}, sh: {} }, ngD = { l: 0, d: 1 };
-    const ngLoad = s => { if (NG.im[s]) return; const i = NG.im[s] = new Image(); i.onload = () => { i.ok = 1; if (me.v && P && (P.g === 'f' ? 'f' : 'm') === s) skin(); }; i.src = `ng_${s}.webp?v=72`; };
+    const ngLoad = s => { if (NG.im[s]) return; const i = NG.im[s] = new Image(); i.onload = () => { i.ok = 1; if (me.v && P && (P.g === 'f' ? 'f' : 'm') === s) skin(); }; i.src = `ng_${s}.webp?v=73`; };
     // แผ่นย่อแบบเดิม 8x5 ให้รูปหน้าในหน้าต่างต่าง ๆ ใช้ต่อได้
-    const ngStd = s => NG.sh[s] ||= (() => { const c = Art.mk(288 * 8, 336 * 5), x = c.getContext('2d'), i = NG.im[s], w = i.width / 10, h = i.height / 10, k = 288 / 430, W1 = 508 * k, H1 = 490 * k; x.imageSmoothingQuality = 'high'; [0, 3, 5, 7, 9, 11, 13, 17].forEach((f, n) => { for (let d = 0; d < 5; d++) { x.save(); x.beginPath(); x.rect(n * 288, d * 336, 288, 336); x.clip(); x.drawImage(i, f % 10 * w, (d + (f > 9 ? 5 : 0)) * h, w, h, n * 288 + 144 - (148 + 106) * k, d * 336 + 322 - 468 * k, W1, H1); x.restore(); } }); c.rows = 5; return c; })();
+    const ngStd = s => NG.sh[s] ||= (() => { const c = Art.mk(288 * 8, 336 * 5), x = c.getContext('2d'), i = NG.im[s], w = i.width / 10, h = i.height / 10, k = 288 / 400, W1 = 508 * k, H1 = 490 * k; x.imageSmoothingQuality = 'high'; [0, 3, 5, 7, 9, 11, 13, 17].forEach((f, n) => { for (let d = 0; d < 5; d++) { x.save(); x.beginPath(); x.rect(n * 288, d * 336, 288, 336); x.clip(); x.drawImage(i, f % 10 * w, (d + (f > 9 ? 5 : 0)) * h, w, h, n * 288 + 144 - (148 + 106) * k, d * 336 + 322 - 468 * k, W1, H1); x.restore(); } }); c.rows = 5; return c; })();
     const ngF = (c, r) => { if (me.at > ngD.l) ngD.d = me.at; ngD.l = me.at; let f = 0; const mv = c > 0 && c < 5;
       if (me.dead) f = 18; else if (mv) f = 2 + (Math.floor((me.w || 0) * 2) % 8 + 8) % 8;
       else if (c === 7) f = me.at > 0 && me.at > ngD.d * .65 ? 16 : 17;
@@ -6709,8 +6709,8 @@ ${g ? '' : `<h3 class="s">${on ? 'คืนนี้มีคนเห็นแ�
       else f = time % 3.7 < .13 ? 19 : (time * 1.5 | 0) % 2;
       return [f % 10, r + (f > 9 ? 5 : 0)]; };
     const s0 = skin; skin = function () { s0(); const s = P.g === 'f' ? 'f' : 'm'; ngLoad(s); const i = NG.im[s]; if (!i.ok) return; const cr = me.cr; me.v.t.dispose(); kill3(me); const c = NG['c' + s] ||= (() => { const q = Art.mk(i.width, i.height); q.getContext('2d').drawImage(i, 0, 0); return q; })();
-      if (meTex) meTex.dispose(); meTex = baseTex(c); me.v = spr(meTex, 10, 10, 3.2, 508 / 490, 22 / 490); me.v.d.scale.setScalar(1.62); me.v.fm = ngF; wfSet({}); me.sheet = ngStd(s); if (cr) me.cr = 0;
-      const x = $('mf').getContext('2d'); x.clearRect(0, 0, 200, 200); x.drawImage(me.sheet, 57, 18, 174, 174, 0, 0, x.canvas.width, x.canvas.height); };
+      if (meTex) meTex.dispose(); meTex = baseTex(c); me.v = spr(meTex, 10, 10, 3.42, 508 / 490, 22 / 490); me.v.d.scale.setScalar(1.62); me.v.fm = ngF; wfSet({}); me.sheet = ngStd(s); if (cr) me.cr = 0;
+      const x = $('mf').getContext('2d'); x.clearRect(0, 0, 200, 200); x.drawImage(me.sheet, 66, 42, 156, 156, 0, 0, x.canvas.width, x.canvas.height); };
     const k0 = cfKeys; cfKeys = function (e) { return e === me && me.v?.fm ? [null, null, null] : k0(e); };
     setTimeout(() => { NA.ng = NG; }, 0);
   }
