@@ -615,3 +615,16 @@ RCD.mood.push('#5ab8d8', '#6ac8d0', '#3a9a8a', '#4a8aa0', '#1c2a5a'); RCD.hem.pu
 // ร้านเดินเข้าได้ 10 ร้าน (ต่อท้ายเสมอ)
 [['smith', 'โรงเป่าแก้ว', 16, 1.6, 2.4], ['tailor', LOOM4, 16, 0, 2.3], ['moon', 'หอไข่มุกพยากรณ์', 14, 0, 2.4], ['salon', 'บ้านหอยเชลล์', 16, 0, 2.4], ['bank', 'คลังปูทอง', 17, 0, 2.9], ['chef', 'ครัวหมึกแปดมือ', 15, 0, 2.6], ['load', 'หอพักหอยสังข์', 15, -1, 2.3], ['trainer', 'โรงฝึกกระดูกวาฬ', 16, 0, 2.5], ['pot', 'ร้านยาแมงกะพรุน', 15, 0, 2.4], ['board', 'กิลด์ฉมวกทอง', 16, 0, 2.4]].forEach(([id, n, w, x, z], i) => { const r = { id: 'g_' + id, n, x: i % 2 ? 728 : 680, z: [-82, -38, 98, 146, 54][i >> 1], w, d: id === 'bank' ? 13 : 12, zn: 24 }; ROOMS.push(r); const N = NPCS.find(q => q.id === 'u_' + id); N.ox = N.x; N.oz = N.z; N.x = r.x + x; N.z = r.z - r.d / 2 + z; });
 /*/CDAT64*/
+/*CDAT65*/
+// ================= VER 65: บอสลับกลางคืน และของนักล่าสมบัติ =================
+Object.defineProperty(MOBS, 'vesper', { value: { n: 'Vesper, Who Folds the Night', lv: 20, zone: 0, mat: '', spd: 2.5, size: 6.2, boss: 1, L: 0, wb: 1, nv: 1, ag: 1, fly: .5, c: '#8ab0ff' }, enumerable: false });
+ROOMS.push({ id: 'vesper', boss: 1, nt: 1, n: 'ห้องที่พับกลางคืนเก็บไว้', x: 1180, z: 60, w: 54, d: 54 });
+{ const NB = 'บอสลับ Vesper', TM = 'หีบจากแผนที่สมบัติ', ex = o => { o.g = ''; o.ex = 1; o.nw = 65; return o; };
+  HATS.h65night = ex(HT('Hat of the Folded Hour', 5, 20, 14, 0, NB, 'hk_night65', 'พับจากกลางคืนตอนตีสามครึ่ง ใครใส่แล้วหาวตลอดทาง'));
+  CAPES.k65fold = ex(CP('Midnight Origami Wings', 5, 20, 12, 0, NB, '#38439c', '#f0c860', 'fold65', { atk: .04, spd: .04 }, 'กางออกคือปีก พับเก็บคือกระดาษหนึ่งแผ่น ห้ามใส่กระเป๋าหลังตอนซักผ้า'));
+  WSKIN.sk65fold = { r: 5, n: 'Scissors of the Last Quarter', price: 0, src: NB, c: '#ffe9a8', m: '#38439c', c2: '#8ab0ff', o: 'fold65', d: 'กรรไกรที่ใช้ตัดพระจันทร์ให้เป็นเสี้ยวทุกเดือน', nw: 65, ex: 1 };
+  HATS.h65map = ex(HT('Cartographer\'s Tricorne', 4, 10, 8, 0, TM, 'hk_map65', 'ในม้วนแผนที่ข้างหมวก มีแผนที่ของหมวกใบนี้'));
+  CAPES.k65dig = ex(CP('Digger\'s Rucksack', 4, 10, 6, 0, TM, '#8a5230', '#e8b84a', 'dig65', { gold: .08, hp: .03 }, 'พลั่วเล่มนี้เจอทองมาแล้วสามครั้ง เจอท่อประปาอีกสิบเก้าครั้ง'));
+  WSKIN.sk65dig = { r: 4, n: 'X Marks the Spot', price: 0, src: TM, c: '#c8344a', m: '#a8b8c8', c2: '#e8b84a', o: 'dig65', d: 'แผนที่บอกทาง เข็มทิศบอกทิศ ส่วนพลั่วบอกให้เหนื่อย', nw: 65, ex: 1 };
+  EXD.vesper = [['h', 'h65night'], ['k', 'k65fold'], ['s', 'sk65fold']]; EXD.tmap = [['h', 'h65map'], ['k', 'k65dig'], ['s', 'sk65dig']]; }
+/*/CDAT65*/
