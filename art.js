@@ -2183,6 +2183,28 @@ const Art = (() => {
   });
   for (const [k, q, y] of [['sheaf62', .76, 78], ['amber62', .82, 62], ['tomb62', .72, 70], ['chain62', .66, 62]]) { const f0 = CPX[k]; CPX[k] = o => { g.save(); g.translate(48, y); g.scale(q, q); g.translate(-48, -y); f0(o); g.restore(); }; }
 /*/ART62*/
+/*ART63*/
+  // ================= VER 63: มงกุฎถ่านเจ็ดก้อน กับโซ่เจ็ดตรา =================
+  Object.assign(HX, {
+    hk_hell(c, gl, b) { const K = '#2a2030', K2 = '#4a3a50';
+      // เขาโค้งคู่ มีรอยลาวา
+      two3(k => { const x = q => 48 + k * q; P(`M${x(14)} 27Q${x(33)} 25 ${x(36)} 9Q${x(37)} -3 ${x(27)} -13Q${x(30)} 1 ${x(23)} 8Q${x(17)} 14 ${x(10)} 17Z`, K); L([[x(16), 23.500], [x(27), 19], [x(32), 8], [x(30.500), -3]], '#ff5a1a', 2.200); L([[x(16), 23.500], [x(27), 19], [x(32), 8], [x(30.500), -3]], '#ffd06a', .9); for (const [X, Y] of [[22, 21], [28.500, 14], [31.500, 4]]) L([[x(X - 3), Y - 3.500], [x(X + 2.500), Y + 1]], '#120a18', 1.300); });
+      // แหวนมงกุฎเหล็กดำ ยอดแหลมเจ็ดยอด ถ่านฝังยอดละก้อน
+      P('M26 28L24 11L32 18L35.500 4L41.500 15L48 -3L54.500 15L60.500 4L64 18L72 11L70 28Q48 38 26 28Z', K2); P('M26 28L24 11L32 18L35.500 4L41.500 15L48 -3L54.500 15L60.500 4L64 18L72 11L70 28Q48 33 26 28Z', K, { nl: 1 }); L([[27, 25], [26, 14.500], [32.500, 21], [36.200, 9], [41.500, 18.500], [48, 3], [54.500, 18.500], [59.800, 9], [63.500, 21], [70, 14.500], [69, 25]], '#8a7494', 1);
+      P('M25 24.500Q48 34.500 71 24.500L70.500 31Q48 41 25.500 31Z', '#5a4460'); L([[26, 25.700], [48, 31.200], [70, 25.700]], '#c8b0d4', 1); L([[26.500, 30], [48, 35.800], [69.500, 30]], '#ff6a2a', 1);
+      for (const [x, y, r] of [[25, 12, 1.900], [35.700, 6, 2.200], [48, 0, 3], [60.300, 6, 2.200], [71, 12, 1.900], [38, 30.500, 1.900], [58, 30.500, 1.900]]) { g.globalAlpha = .4; dot(x, y, r * 2.500, '#ff7a2a'); g.globalAlpha = 1; dot(x, y, r, '#ff6a1a'); dot(x - r * .25, y - r * .25, r * .5, '#fff0b0'); }
+      if (!b) { P('M48 24L53 30.500L48 38L43 30.500Z', '#ff4a1a'); P('M48 26.500L50.800 30.500L48 34.500L45.200 30.500Z', '#ffe08a', { nl: 1 }); } }
+  });
+  Object.assign(HSD, { hk_hell: 1 }); Object.assign(CBIG, { seal63: .8 });
+  Object.assign(CPX, {
+    // ผ้าคลุมดำไหม้ริม โซ่ไขว้หลัง ตราเจ็ดอันเรืองไฟลอยเป็นวง
+    seal63({ c, c2, s, back }) { P(`M31 46Q48 39 65 46L${74 + s} 82L${70 + s} 90L${65 + s} 83L${60 + s} 93L${54 + s} 85L${48 + s} 95L${42 + s} 85L${36 + s} 93L${31 + s} 83L${26 + s} 90L${22 + s} 82Z`, c); P(`M41 45Q48 42 55 45L${58 + s} 84L${48 + s} 93L${38 + s} 84Z`, sh(c, .16), { nl: 1 }); for (const x of [26, 36, 48, 60, 70]) L([[x + s, x % 4 ? 88 : 91], [x + s * .6, 78]], '#ff6a2a', 1.500);
+      const T_ = [['#ffb04a', '#c8401a'], ['#a8e0ff', '#4a6ac8'], ['#ffe07a', '#5a9a3a'], ['#b08aff', '#4a2ac8'], ['#7af0e0', '#1a7a9a'], ['#ffc23a', '#e8301a'], ['#ff5a6a', '#7a0a2a']], C = i => { const a = -1.571 + i * .8976 + s * .02; return [48 + Math.cos(a) * 34, 46 + Math.sin(a) * 34]; };
+      for (let i = 0; i < 7; i++) { const [x, y] = C(i), [X, Y] = C((i + 3) % 7); for (let j = 1; j < 11; j++) { const u = j / 11, px = x + (X - x) * u, py = y + (Y - y) * u; g.strokeStyle = '#1a0f20'; g.lineWidth = 2.600; g.stroke(el(px, py, 2.200, 1.700)); g.strokeStyle = j % 2 ? '#b8a8c4' : '#7a6a88'; g.lineWidth = 1.200; g.stroke(el(px, py, 2.200, 1.700)); } }
+      for (let i = 0; i < 7; i++) { const [x, y] = C(i), [a, b] = T_[i]; g.globalAlpha = .35; dot(x, y, 13, a); g.globalAlpha = 1; tr(x, y, () => { const n = 5 + i % 4, p = []; for (let j = 0; j < n * 2; j++) { const q = j / n * 3.1416 + i, r = j % 2 ? 7.400 : 9.600; p.push(`${(Math.cos(q) * r).toFixed(2)} ${(Math.sin(q) * r).toFixed(2)}`); } P('M' + p.join('L') + 'Z', b); dot(0, 0, 6, '#1a0f20'); rz3(i * .9, () => { P('M0 -5L1.800 -1.200L4.600 0L1.800 1.200L0 5L-1.800 1.200L-4.600 0L-1.800 -1.200Z', a, { nl: 1 }); }); dot(0, 0, 1.500, '#ffffff'); L([[-6, -5.500], [-2, -8]], '#ffffff', 1); }); } }
+  });
+  { const f0 = CPX.seal63; CPX.seal63 = o => { g.save(); g.translate(48, 62); g.scale(.82, .82); g.translate(-48, -62); f0(o); g.restore(); }; }
+/*/ART63*/
   function hatSide(k, F, B, rs, U) {
     const m = HSD[k] ?? 1, w = F.width, h = F.height, wr = () => dWarp(F, B, rs, 1.571, { cap: 18.5 * HS, wide: 24, k: 'ht' })[0]; if (m === 'cyl') return [wr()];
     const c = dCv('hts', w, h), x = c.getContext('2d'), sc = typeof m === 'number' ? m : k === 'phones' ? .55 : m === 'cup' || m === 'vcup' ? .82 : 1, fl = dMap('htf', F, rs, U(-20), U(20), 7.5 * HS), yy = v => Math.round((4 + 50.5 + (v - 59) * HS) * rs), flat = (y0, y1) => x.drawImage(k === 'phones' ? F : fl, 0, y0, w, y1 - y0, (48 + (k === 'phones' ? -1 : 7.5 * (1 - sc)) - 48 * sc) * rs, y0, w * sc, y1 - y0); x.imageSmoothingQuality = 'high';
