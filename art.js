@@ -5042,7 +5042,7 @@ const Art = (() => {
       for (let i = 0; i < m; i++) { const u = i / m, dx = F * (1 - (1 - u) * (1 - u)), sx = 1 + .07 * Math.sin(u * 3.14); cx.drawImage(c, 0, y0 + i / q.k, w, 1 / q.k, X + dx + (w - w * sx) / 2, Y + y0 + i, w * sx, 1); }
       cx.restore();
     }
-    const newC = (o, rs, dirs, ext) => { const nd = dirs ? 5 : 2, n0 = ext ? nd * 2 : nd, rd = dirs && (ext || o.rd) ? 1 : 0, n = n0 + rd, c = mk(CW * rs * 8, CH * rs * n); c.rd = rd ? n0 : -1; c.getContext('2d', { willReadFrequently: true }); c.rows = n; c.nd = nd; c.ng = 1; return c; };
+    const newC = (o, rs, dirs, ext) => { const nd = dirs ? 5 : 2, n0 = ext ? nd * 2 : nd, rd = dirs && o.rd ? 1 : 0, n = n0 + rd, c = mk(CW * rs * 8, CH * rs * n); c.rd = rd ? n0 : -1; c.getContext('2d', { willReadFrequently: true }); c.rows = n; c.nd = nd; c.ng = 1; return c; };
     function stl(o, fr = 0, back = 0, rs = 2.5, raw) { return on1(() => { const c = mk(CW * rs, CH * rs), x = c.getContext('2d'); x.scale(rs, rs); x.translate(0, 4); draw(x, o, raw ? fr : F8[fr] ?? 0, back, prep(o, back, rs), rs); return c; }); }
     // ภาพนิ่งในหน้าต่างต่าง ๆ ขยายให้ตัวเต็มช่องเท่าของเดิม
     const UZ = 1.2; let SL = [], SPH = null; function still(o, fr = 0, back = 0, rs = 2.5) { return on1(() => { const c = mk(CW * rs, CH * rs), x = c.getContext('2d'), r2 = rs * UZ; x.translate(Math.round(48 * (rs - r2)), Math.round(108 * (rs - r2))); x.scale(r2, r2); x.translate(0, 4); if (SL[0] !== o || SL[1] !== back || SL[2] !== r2) SL = [o, back, r2, prep(o, back, r2)]; SPH = WTM; try { draw(x, o, fr > 19 ? fr - 20 : F8[fr] ?? 0, back, SL[3], r2); } finally { SPH = null; } return c; }); }
