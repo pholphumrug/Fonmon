@@ -735,3 +735,6 @@ button:active:not(:disabled),[data-a]:active{filter:brightness(.93)}
 @media (min-width:1101px) and (min-height:521px){#ts,.tch #ts{top:166px}}
 @media (min-width:701px) and (max-width:1345px) and (min-height:521px){body:not(.tch) #hud:not(.tch) #bb{top:146px;left:50%;width:min(440px,40vw)}}
 @media (min-width:1001px) and (max-width:1345px) and (min-height:521px){body:not(.tch) #hud:not(.tch) #sgh{left:50%;top:212px}}
+#slots .bgh{grid-column:1/-1;display:flex;align-items:center;gap:8px;margin:6px 0 0;padding:4px 10px;border-radius:9px;background:linear-gradient(90deg,#5a3a9e,#7a52c4 60%,transparent);color:#fff;font:700 13px/1.2 inherit}
+#slots .bgh:first-child{margin-top:0}
+#slots .bgh i{font-style:normal;font-weight:600;font-size:11.5px;color:#f3e2b0}
