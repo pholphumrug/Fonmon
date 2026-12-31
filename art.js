@@ -4872,6 +4872,7 @@ const Art = (() => {
     }
     // ---------- โครงตามทิศ ----------
     const HANDK = .82, uX = X => 48 + (X - 148) * KT, uY = Y => 104 + (Y - GY) * KT;
+    const CVR = { shield: [.84, 6, 0], gaunt: [.84, 1.5, 0], claw: [.88, 1.5, 0], mech: [.92, 1, 0], beads: [.88, 5, 0], flask: [.9, 3.5, 0], tome: [.86, 6, 5], grim: [.86, 6, 5], cauld: [.84, 6, 6], skull: [.88, 5, 3], still: [.9, 4, 2], glass: [.9, 4, 2], doll: [.9, 4, 2], broom: [.9, 2, 0] };
     function solve(k, n, d, f, base) {
       const p = npose(k, n), cs = Math.cos(PSI[d]), sn = Math.sin(PSI[d]), HY = 118 + p.hip, pj = v => { const t = -v[0] * sn + v[2] * cs; return [148 + v[0] * cs + v[2] * sn, GY - v[1] + t * KT, t]; };
       const up = (v, q = 1) => { const a = p.tw * q, c = Math.cos(a), s = Math.sin(a); return [v[0] * c + v[2] * s, v[1] + p.hip, -v[0] * s + v[2] * c + Math.tan(p.lean) * (v[1] + p.hip - HY)]; };
@@ -4886,6 +4887,8 @@ const Art = (() => {
         else if (g1 === 'v' || g1 === 'k' && Z) { const c = pj(up([0, 132, 34])), sx = d === 3 ? 6 : d === 2 ? 3 : 0; i.x = uX(c[0]) + sx * .6; i.y = uY(c[1]); i.a = g1 === 'k' ? p.atk === 3 ? .1 : 0 : k === 'violin' ? .62 : (Z ? .62 : 1.08 - (base?.ga || 0)) + (p.atk != null ? [-.1, -.16, .06, .14, .04, 0][p.atk] : p.cast === 2 ? -.4 : 0); i.w = d === 3 ? .8 : 1; if (g1 === 'k') i.y += 2; if (d === 1 || d === 4) { i.m = -1; i.a *= -1; } i.at = 1; }
         else if (g1 === 'o') { const c = pj(up([-78, 236, 0])); i.x = uX(c[0]) + (d === 3 ? 12 : 0); i.y = uY(c[1]) - (p.atk === 3 ? 0 : 1); i.a = p.atk > 1 && p.atk < 5 ? .12 : 0; if (d === 1) i.x = 96 - i.x; i.at = 1; }
         else { const a = dirA(dv); i.l = a.l; const gunl = ax > 1 || g1 === 'r' || g1 === 'k' || g1 === 'f'; i.m = gunl ? a.x >= -.02 ? 1 : -1 : d === 1 ? -1 : 1; if (g1 === 'f' && second) i.m *= -1; if (k === 'dual' && second) i.m *= -1; if (g1 === 'f') i.l = 1; i.a = a.th - i.m * ax; i.dt = a.t; if (gunl && Math.abs(a.x) < .3 && ax > 1) { /* เล็งเข้าหาจอ: เอียงออกข้าง */ const sgn = a.x >= 0 ? 1 : -1; i.a = sgn * (.9 + (a.t < 0 ? -.9 : .2)) + (sgn > 0 ? 0 : 0); i.m = sgn; if (a.t < 0) i.a = sgn * -.5; i.l = .9; } }
+        // VER 80: ของชิ้นใหญ่ที่ถือหน้าตัว ย่อเล็กน้อยและขยับออกข้าง ไม่ให้บังหน้าอกกับชุด (ตอนออกท่ายังอยู่กลางตัวเหมือนเดิม)
+        const cv = CVR[k]; if (cv) { i.s *= cv[0]; if (p.atk == null && !p.cast) { const o = d === 3 ? 1 : d === 0 || d === 2 ? -1 : i.x < 48 ? -1 : 1; i.x += (g1 === 'f' && second ? -o : o) * cv[1] * (d === 3 ? .7 : 1); i.y += cv[2]; } }
         return i; };
       const loc = (i, x, y) => { const vx = (x - i.gx) * i.m * i.s * i.w, vy = (y - i.gy) * i.s * i.l, c = Math.cos(i.a), q = Math.sin(i.a); return [i.x + vx * c - vy * q, i.y + vx * q + vy * c]; }, to3 = (v, t) => un(148 + (v[0] - 48) * 5, GY + (v[1] - 104) * 5, t);
       const M = mk1(R.hR, p.sd, 0); R.it.push(M);

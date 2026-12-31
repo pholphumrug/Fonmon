@@ -738,3 +738,24 @@ button:active:not(:disabled),[data-a]:active{filter:brightness(.93)}
 #slots .bgh{grid-column:1/-1;display:flex;align-items:center;gap:8px;margin:6px 0 0;padding:4px 10px;border-radius:9px;background:linear-gradient(90deg,#5a3a9e,#7a52c4 60%,transparent);color:#fff;font:700 13px/1.2 inherit}
 #slots .bgh:first-child{margin-top:0}
 #slots .bgh i{font-style:normal;font-weight:600;font-size:11.5px;color:#f3e2b0}
+/* VER 80: กล่องรางวัล */
+.chb{display:flex;flex-direction:column;align-items:center;gap:4px;width:100%;margin:10px 0 4px;padding:14px 10px 10px;border:2px solid color-mix(in srgb,var(--c) 60%,#5a4a2a);border-radius:16px;background:radial-gradient(120% 90% at 50% 20%,color-mix(in srgb,var(--c) 26%,#fffaf0),#fff6e4);cursor:pointer;font:inherit;color:#3a2a1a}
+.chb b{font-size:16px}.chb small{font-size:12px;opacity:.75}
+.chb:not(.op):hover .chx{transform:translateY(-2px) scale(1.03)}
+.chx{position:relative;width:150px;height:140px;transition:transform .15s;animation:chbob 1.5s ease-in-out infinite}
+.chx img{position:absolute;left:0;width:150px;filter:drop-shadow(0 4px 0 rgba(60,30,10,.25))}
+.chd{bottom:0}.chl{bottom:78px;transform-origin:8% 100%;transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
+.chr{position:absolute;left:50%;bottom:60px;width:260px;height:260px;margin-left:-130px;border-radius:50%;background:repeating-conic-gradient(from 0deg,color-mix(in srgb,var(--c) 85%,#fff) 0 9deg,transparent 9deg 22deg);-webkit-mask:radial-gradient(circle,#000 8%,transparent 66%);mask:radial-gradient(circle,#000 8%,transparent 66%);opacity:0;transform:scale(.3)}
+.chb.op{cursor:default}.chb.op .chx{animation:chshake .35s 1}
+.chb.op .chl{transform:rotate(-58deg) translate(-6px,-10px);transition-delay:.3s}
+.chb.op .chr{animation:chray 2.6s .35s ease-out forwards}
+.chg i{opacity:0}.chg.go i{animation:chpop .42s cubic-bezier(.3,1.5,.5,1) both}
+.chg .chn{outline:2px solid #ffc94a;border-radius:10px;background:#fff6d0}
+#chp{position:fixed;left:50%;bottom:150px;transform:translateX(-50%);z-index:40;display:flex;align-items:center;gap:8px;padding:6px 14px 6px 8px;border:2px solid #b5842a;border-radius:14px;background:#fff6e4;color:#3a2a1a;font:inherit;cursor:pointer;box-shadow:0 3px 0 rgba(60,30,10,.25);animation:chbob 1.5s ease-in-out infinite}
+#chp[hidden]{display:none}#chp img{width:40px}#chp b{display:block;font-size:14px}#chp small{font-size:11px;opacity:.75}
+@keyframes chbob{50%{transform:translateY(-4px)}}
+#chp{animation-name:chbob2}@keyframes chbob2{0%,100%{transform:translateX(-50%)}50%{transform:translate(-50%,-4px)}}
+@keyframes chshake{25%{transform:rotate(-4deg)}50%{transform:rotate(4deg) scale(1.05)}75%{transform:rotate(-3deg)}}
+@keyframes chray{0%{opacity:0;transform:scale(.3) rotate(0)}25%{opacity:.9}100%{opacity:.35;transform:scale(1) rotate(50deg)}}
+@keyframes chpop{0%{opacity:0;transform:translateY(-26px) scale(.4)}100%{opacity:1;transform:none}}
+.mp.fsp{z-index:2}.mp.fw img{width:23px;height:23px}

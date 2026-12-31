@@ -749,3 +749,14 @@ const ELX = {
   pearl: { rq: [24, 5], n: 'Pearl Elixir', hp: .36, mp: .36, cd: 12, p: 8, c: '#ffc8ee', d: 'ไข่มุกละลายหนึ่งเม็ด ฟื้นทั้ง HP และ MP ในอึกเดียว' }
 };
 /*/CDAT70*/
+/*W80*/
+// ---------- VER 80: อาวุธทรงพิเศษวางขายในร้าน คลาสละ 6 ชิ้น (ทรงพิเศษ 2 แบบของแต่ละคลาส แบบละ 3 ชิ้น) มีท่าตีปกติเฉพาะตัวเหมือนของบอส ----------
+// ต่อท้ายสุดเสมอ ห้ามแทรกกลาง เพราะเซฟจำอาวุธเป็นเลขลำดับ
+const W80 = WT.length; {
+  const S = [[12, 2, 3900, { crit: .02 }], [22, 2, 9800, { hp: .03 }], [34, 3, 24000, { cdr: .02 }], [46, 3, 52000, { spd: .03 }], [60, 4, 105000, { crit: .04, mpr: .1 }], [74, 4, 190000, { atk: .03, def: .03 }]];
+  const F = [['Apprentice', 0, '#8fe07a', '#fff2b0', '#8a6a48', 'petal'], ['Moonpetal', 1, '#c9a8ff', '#fff0fa', '#5a4a88', 'star'], ['Brasswork', 0, '#ffb84a', '#5ff0e0', '#8a6a3a', 'volt'], ['Tidecaller', 1, '#5fd0ff', '#e8fbff', '#2a5a88', 'ice'], ['Starforged', 0, '#ffe27a', '#ff9ad0', '#3a3460', 'holy'], ['Emberglass', 1, '#ff7a3a', '#ffe08a', '#5a1a24', 'flame']];
+  const L = WT.slice(0, W80).filter(w => w.atk && w.lv && w.price).sort((a, b) => a.lv - b.lv), at = lv => { let a = L[0], b = L[L.length - 1]; for (const w of L) { if (w.lv <= lv) a = w; else { b = w; break; } } return a.lv === b.lv ? a.atk : a.atk + (b.atk - a.atk) * Math.min(1, Math.max(0, (lv - a.lv) / Math.max(1, b.lv - a.lv))); };
+  S.forEach(([lv, r, price, m], i) => { WT.push({ lv, atk: Math.round(at(lv)), r, price, m, src: 'ร้านช่างเฟือง', nw: 80, look: { v: 6, c: '#fff', m: '#889', o: 0 }, lk: {} }); WFTN[W80 + i] = F[i][1]; });
+  for (const cl in WXD) { const C = CLASSES[cl], fn = WXD[cl][0].split(','); while (C.w.length < W80) C.w.push(C.w[C.w.length - 1]); F.forEach(([p, f0, c, c2, m, d], i) => { C.w[W80 + i] = `${p} ${fn[f0]}`; WT[W80 + i].lk[C.wp] = { f: f0, c, c2, m, d }; }); }
+}
+/*/W80*/
