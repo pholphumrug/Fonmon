@@ -42,6 +42,33 @@ const Snd = (() => {
     hush: { n: 'Please Do Not Wake Her', by: 'Fonmon', s: .6, v: [
       ['bell', 'F#5:6 E5:2 C#5:8 D5:4 A4:4 B4:8 F#5:4 G5:2 F#5:2 E5:6 C#5:2 D5:4 C#5:4 F#4:8', .32], ['pad', 'F#2+C#3+A3:8 A2+E3+C#4:8 D3+A3+F#4:8 B2+F#3+D4:8 D3+A3+F#4:8 A2+E3+C#4:8 B2+F#3+D4:4 C#3+G#3+F4:4 F#2+C#3+A3:8', .4], ['box', 'r:4 A5 r:3 r:4 E5 r:3 r:4 F#5 r:3 r:4 D5 r:3 r:4 A5 r:3 r:4 E5 r:3 r:8 r:4 C#5 r:3', .2], ['bass', 'F#1:8 A1:8 D2:8 B1:8 D2:8 A1:8 B1:4 C#2:4 F#1:8', .5]] },
 /*/SONG64*/
+/*SONG86*/
+    halfmoon: { n: 'The Moon Was Cut at Midnight', by: 'Fonmon', s: .38, v: [
+      ['pluck', 'E4 A4 B4 C5 B4:2 A4:2 F4:2 E4:4 r:2 E4 A4 B4 C5 E5:2 F5 E5 C5:2 B4:4 r:2 A4 B4 C5 E5 F5:2 E5:2 C5 B4 A4:2 F4:2 E4:2 F4 E4 C4:2 B3 C4 E4:2 A4:6 r:2 r:4', .5],
+      ['flute', 'r:16 r:16 E5:3 F5 E5:4 C5:2 B4:2 A4:4 B4:2 C5:2 B4 A4 F4:2 E4:6 r:2 r:4', .28],
+      ['pad', 'A2+E3+A3:8 F2+C3+A3:8 A2+E3+C4:8 E2+B2+E3:8 F2+C3+A3:8 A2+E3+C4:8 F2+C3+F3:8 E2+B2+E3:4 A2+E3+A3:4 A2+E3+A3:4', .32],
+      ['box', 'r:6 E6 r:9 r:4 C6 r:3 B5 r:7 r:6 A5 r:9 F5 r:7 E5 r:3 r:4 A5 r:3', .2], ['bass', 'A1:8 F1:8 A1:8 E1:8 F1:8 A1:8 F1:8 E1:4 A1:8', .46]] },
+    bamboo: { n: 'Do Not Answer the Bamboo', by: 'Fonmon', s: .3, v: [
+      ['flute', 'D5:4 E5 F5 A5:2 A#5:2 A5 F5 E5 D5 r:2 A4:2 A#4 D5 E5:2 D5 A#4 A4:6 r:2 D5:2 E5:2 F5:2 A5:2 D6:4 A#5 A5 F5:2 E5 F5 E5 D5 A#4:2 A4:2 D5:8', .34],
+      ['pluck', arp([['D3 A3 D4', '0121'], ['D3 A3 F4', '0121'], ['A#2 F3 D4', '0121'], ['A#2 F3 D4', '0121'], ['G2 D3 A#3', '0121'], ['A2 E3 A3', '0121'], ['D3 A3 D4', '0121'], ['D3 A3 F4', '0121'], ['A#2 F3 D4', '0121'], ['F2 C3 A3', '0121'], ['G2 D3 A#3', '0121'], ['A2 E3 A3', '0121'], ['D3 A3 D4', '0121'], ['D3 A3 D4', '0121'], ['D3 A3 D4', '0121'], ['D3 A3 D4', '0121']]), .28],
+      ['box', 'r:2 A5 r D5 r:3 r:2 F5 r A5 r:3 r:2 D5 r A#4 r:3 r:2 E5 r A4 r:3 r:2 A5 r F5 r:3 r:2 A#5 r D5 r:3 r:2 E5 r A5 r:3 r:2 D6 r A5 r:3', .2], ['bass', 'D2:8 A#1:8 G1:4 A1:4 D2:8 A#1:4 F1:4 G1:4 A1:4 D2:8 D2:8', .42]] },
+    mirrorl: { n: 'Two Moons, One Lake', by: 'Fonmon', s: .5, v: [
+      ['bell', 'F#5:3 G5 B5:4 C#6:3 B5 G5:4 F#5:2 E5:2 C#5:4 B4:8 F#5:3 G5 B5:4 D6:3 C#6 B5:4 G5:2 F#5:2 E5:2 C#5:2 B4:8', .3],
+      ['pluck', 'B3 F#4 B4 F#4 G3 D4 B4 D4 A3 E4 C#5 E4 G3 D4 B4 D4 F#3 C#4 A4 C#4 E3 B3 G4 B3 B3 F#4 B4 F#4 B3 F#4 D5 F#4 B3 F#4 B4 F#4 G3 D4 B4 D4 D3 A3 F#4 A3 G3 D4 B4 D4 E3 B3 G4 B3 F#3 C#4 E4 C#4 B3 F#4 B4 F#4 B3 F#4 B4:2', .28],
+      ['pad', 'B2+F#3+B3:8 A2+E3+C#4:4 G2+D3+B3:4 F#2+C#3+A3:4 E2+B2+G3:4 B2+F#3+D4:8 B2+F#3+B3:8 D3+A3+F#4:4 G2+D3+B3:4 E2+B2+G3:4 F#2+C#3+E3:4 B2+F#3+B3:8', .34], ['bass', 'B1:8 A1:4 G1:4 F#1:4 E1:4 B1:8 B1:8 D2:4 G1:4 E1:4 F#1:4 B1:8', .46]] },
+    thunderv: { n: 'Count the Ninth Drum', by: 'Fonmon', s: .2, drum: 2, v: [
+      ['pluck', 'E4 E4 r E4 G4 A4 r E4 B4 A4 G4 A4 E4:2 r:2 E4 E4 r E4 G4 A4 r B4 D5 B4 A4 G4 A4:2 r:2 E5 D5 B4 D5 E5:2 B4:2 A4 B4 A4 G4 E4:2 r:2 G4 A4 B4 D5 B4 A4 G4 A4 E4:4 r E4 G4 A4', .55],
+      ['organ', 'E3+B3:8 E3+B3:8 G3+D4:8 A3+E4:8 E3+B3:8 C3+G3:8 D3+A3:8 E3+B3:8', .12], ['flute', 'r:32 B5:4 A5:2 G5:2 E5:6 D5:2 G5:4 A5:4 B5:8', .28],
+      ['bass', `${rep('E1 E1 r E1 E1 r E1:2', 2)} G1 G1 r G1 G1 r G1:2 A1 A1 r A1 A1 r A1:2 ${rep('E1 E1 r E1 E1 r E1:2', 1)} C2 C2 r C2 C2 r C2:2 D2 D2 r D2 D2 r D2:2 E1 E1 r E1 E1 r E1:2`, .6]] },
+    tenthou: { n: 'Ten Thousand Pillars, One Cut', by: 'Fonmon', s: .34, v: [
+      ['organ', 'C#3+G#3:8 A2+E3:8 B2+F#3:8 G#2+D#3:8 C#3+G#3:8 A2+E3:8 F#2+C#3:8 G#2+D#3:8', .13],
+      ['pluck', 'C#5 r:3 G#4 A4 C#5 D5 C#5:6 r:2 F#4 A4 B4 C#5 D5:2 C#5:2 B4:2 A4:2 G#4:4 C#5 r:3 E5 D5 C#5 A4 C#5:6 r:2 D5 C#5 A4 G#4 F#4:2 A4:2 G#4:6 r:2', .5],
+      ['bell', 'r:12 G#5:4 r:12 F#5:4 r:12 D#5:4 r:12 G#4:4', .24], ['bass', 'C#2:8 A1:8 B1:8 G#1:8 C#2:8 A1:8 F#1:8 G#1:8', .52]] },
+    oneblade: { n: 'One Cut Is Enough', by: 'Fonmon', s: .17, drum: 2, v: [
+      ['pluck', 'D5 r D5 A4 D5 E5 F5:2 E5 D5 A#4 A4 F4:2 A4:2 D5 r D5 A4 D5 E5 F5:2 A5 F5 E5 D5 E5:4 A5 r A5 F5 A5 A#5 A5:2 F5 E5 D5 A#4 A4:2 D5:2 A#4 D5 F5 A5 E5 C#5 A4 C#5 D5:4 D5 E5 F5 G5 A5:2 A#5:2 A5 F5 D5:4 G5:2 F5 E5 D5 A#4 A4:2 F5 E5 D5 E5 F5:2 D5:2 A#4:2 A4:2 D5 E5 F5 A5 A#5 A5 F5 E5 D5 A#4 A4:2 D5:2 D5 r D5:2', .5],
+      ['organ', 'D3+A3:8 A#2+F3:8 D3+A3:8 A2+E3:8 F3+C4:8 D3+A3:8 A#2+F3:4 A2+E3:4 D3+A3:4 D3+A3:4 F3+C4:8 G3+D4:8 A#2+F3:8 D3+A3:8 A#2+F3:8 D3+A3:8', .13],
+      ['bass', `${rep('D1 D2 D1 D2 D1 D2 D1 D2', 1)} ${rep('A#1 F2', 4)} ${rep('D1 D2', 4)} ${rep('A1 E2', 4)} ${rep('F1 C2', 4)} ${rep('D1 D2', 4)} ${rep('A#1 F2', 2)} ${rep('A1 E2', 2)} ${rep('D1 D2', 4)} ${rep('F1 C2', 4)} ${rep('G1 D2', 4)} ${rep('A#1 F2', 4)} ${rep('D1 D2', 4)} ${rep('A#1 F2', 4)} ${rep('D1 D2', 4)}`, .55]] },
+/*/SONG86*/
     gym: { n: 'Gymnopédie No. 1', by: 'Satie', s: .82, v: [
       ['bell', 'r:12 r F#5 A5 G5 F#5 C#5 B4 C#5 D5 A4:3 F#4:12 r F#5 A5 G5 F#5 C#5 B4 C#5 D5 A4:3 C#5:3 F#5:3 E4:6', .55], ['pad', rep('r B3+D4+F#4:2 r A3+C#4+F#4:2', 10), .34], ['bass', rep('G2:3 D2:3', 10), .5]] },
     elise: { n: 'Für Elise', by: 'Beethoven', s: .205, v: [
@@ -124,7 +151,7 @@ const Snd = (() => {
   for (const k of ['touchend', 'pointerup', 'click', 'keydown']) window.addEventListener(k, tap, { capture: true, passive: true });
   const back = () => { ckP = 0; if (document.hidden || !ac) return; if (IOS) dirty = true; if (ac.state !== 'running') ac.resume()?.catch?.(() => { }); };
   document.addEventListener('visibilitychange', back); window.addEventListener('pageshow', back);
-  const BSG = { rootking: 'king', librarian: 'toccata', fernlady: 'habanera', captain: 'sailor', undertaker: 'funeral', conductor: 'gallop', dragon: 'valkyrie', auditor: 'fugue', hydra: 'bumble', shadowtailor: 'carol', reaper: 'dies2', ceo: 'fifth', shadow: 'moon3', whale: 'storm', tb_umb: 'habanera', tb_ink: 'toccata', tb_clock: 'gallop', tb_king: 'storm' };
+  const BSG = { umbmatr: 'oneblade', mizukim: 'oneblade', raijog: 'oneblade', kagetora: 'oneblade', rootking: 'king', librarian: 'toccata', fernlady: 'habanera', captain: 'sailor', undertaker: 'funeral', conductor: 'gallop', dragon: 'valkyrie', auditor: 'fugue', hydra: 'bumble', shadowtailor: 'carol', reaper: 'dies2', ceo: 'fifth', shadow: 'moon3', whale: 'storm', tb_umb: 'habanera', tb_ink: 'toccata', tb_clock: 'gallop', tb_king: 'storm' };
   const want = () => boss ? BSG[boss] || 'king' : set.pick === 'auto' ? ZS[zone] : set.pick; S.now = () => SONGS[want()];
   S.zone = z => { zone = z; }; S.boss = b => { boss = b; };
   function seq() { if (!ac || ac.state !== 'running' || document.hidden) { if (cur) t0 += .12; return; } const w = want(), t = ac.currentTime;

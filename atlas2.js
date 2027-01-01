@@ -205,3 +205,19 @@ const AtlasSea = (() => {
     const G = Art.mk(CW, CH), r = G.getContext('2d'); r.drawImage(b, 0, 0); r.globalCompositeOperation = 'saturation'; r.fillStyle = '#808080'; r.fillRect(0, 0, CW, CH); r.globalCompositeOperation = 'source-over'; r.fillStyle = 'rgba(60,96,130,.5)'; r.fillRect(0, 0, CW, CH); r.globalCompositeOperation = 'destination-in'; r.imageSmoothingQuality = 'high'; r.drawImage(m, 0, 0, CW, CH); g.drawImage(G, 0, 0); const K = Atlas.kit(g, Art.rng(9)), rn = Art.rng(31); un.forEach(z => { const a = px(HUB[z][0]), b = pz(HUB[z][1]); for (let i = 0; i < 6; i++) K.cloud(a + (rn() - .5) * 400, b - 60 + (rn() - .5) * 240, .8 + rn() * .5, '#9ac0d8', .5); }); return o; } };
 })();
 /*/ATL64*/
+/*ATL86*/
+// VER 86: แผนที่แผ่นดินจันทร์ผ่า ใช้ภาพถ่ายมุมสูงของแผ่นดินจริง (อบไว้ล่วงหน้าด้วย net/bake86.js)
+const AtlasMoon = (() => {
+  const CW = 2000, CH = 1090, X0 = -376, X1 = 376, Z0 = 1100, Z1 = 1512, IX = 50, IY = 120, IW = 1900, IH = Math.round(1900 * 412 * .852 / 752), C = {}, px = X => IX + (X - X0) / (X1 - X0) * IW, pz = Z => IY + (Z - Z0) / (Z1 - Z0) * IH;
+  const HUB = { 29: [0, 1196], 30: [-238, 1200], 31: [-122, 1392], 32: [122, 1392], 33: [238, 1200] };
+  function paint(W, seen) {
+    const o = C.o ||= Art.mk(CW, CH), g = o.getContext('2d'), rn = Art.rng(86), un = Object.keys(HUB).map(Number).filter(z => !seen.includes(z));
+    g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; const b = g.createLinearGradient(0, 0, 0, CH); b.addColorStop(0, '#0e1236'); b.addColorStop(.5, '#1c2860'); b.addColorStop(1, '#2a3a78'); g.fillStyle = b; g.fillRect(0, 0, CW, CH);
+    for (let i = 0; i < 260; i++) { g.globalAlpha = .2 + rn() * .7; g.fillStyle = rn() < .2 ? '#ffe2b0' : '#dce8ff'; const r = .7 + rn() * 1.5; g.beginPath(); g.arc(rn() * CW, rn() * CH, r, 0, 7); g.fill(); } g.globalAlpha = 1;
+    if (C.im) { const l = Art.mk(IW, IH), q = l.getContext('2d'); q.drawImage(C.im, 0, 0, IW, IH); g.drawImage(l, IX, IY);
+      if (un.length) { q.globalCompositeOperation = 'saturation'; q.fillStyle = '#808080'; q.fillRect(0, 0, IW, IH); q.globalCompositeOperation = 'source-atop'; q.fillStyle = 'rgba(28,34,84,.62)'; q.fillRect(0, 0, IW, IH); const m = Art.mk(IW, IH), e = m.getContext('2d'); un.forEach(z => { const S = W.SKY[z - 14]; if (!S) return; const a = px(S[0]) - IX, c = pz(S[1]) - IY, rx = S[2] * 1.16 / (X1 - X0) * IW, ry = S[3] * 1.16 / (Z1 - Z0) * IH; e.save(); e.translate(a, c); e.scale(rx, ry); const k = e.createRadialGradient(0, 0, .74, 0, 0, 1); k.addColorStop(0, '#000'); k.addColorStop(1, '#0000'); e.fillStyle = k; e.beginPath(); e.arc(0, 0, 1, 0, 7); e.fill(); e.restore(); }); q.globalCompositeOperation = 'destination-in'; q.drawImage(m, 0, 0); g.drawImage(l, IX, IY); } }
+    const v = g.createRadialGradient(CW / 2, CH / 2, CH * .55, CW / 2, CH / 2, CW * .62); v.addColorStop(0, '#0a0c2800'); v.addColorStop(1, '#0a0c28aa'); g.fillStyle = v; g.fillRect(0, 0, CW, CH); return o;
+  }
+  return { CW, CH, mx: v => px(v) / CW * 100, mz: v => pz(v) / CH * 100, HUB, get(W, seen) { const key = [...seen].sort().join(); if (!C.ld) { C.ld = 1; const i = new Image(); i.onload = () => { C.im = i; paint(W, C.s); }; i.src = 'mp86.webp'; } C.s = seen; if (C.k !== key) { C.k = key; paint(W, seen); } return C.o; } };
+})();
+/*/ATL86*/
