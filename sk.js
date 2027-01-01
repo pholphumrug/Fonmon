@@ -847,7 +847,7 @@ Object.assign(SKSH, {
     N('v_trainer', 'trainer', 'ครูประจำสาย', 'สอนสกิล / จุติ', 79, -5.5, null),
     N('v_pot', 'pot', 'หมอน้ำเต้า', 'ขายยา / รับซื้อวัตถุดิบ', -50, -4.5, LK('f', 'bob', '#4a7a5a', '#cf9468', '#2fa36b', { b: 'tea86', c1: '#3a6a5a', c2: '#e8f4d8', c3: '#8ad0a0' }, 0)),
     N('v_board', 'board', 'นายป้ายไม้', 'ใบล่าค่าหัว (ทำซ้ำได้)', 70, 19, LK('m', 'dread', '#3a2a3c', '#a56b45', '#4a7bf0', { b: 'ward86', c1: '#4a3a5a', c2: '#f0d8a0', c3: '#a8b8ff' }, 0)),
-    N('warp5', 'warp', 'น้องจันทร์เสี้ยว', 'แผนที่และวาร์ป', 5, 12, LK('f', 'twin', '#ffe08a', '#ffe6d3', '#4a7bf0', { b: 'still86', c1: '#4a3a8a', c2: '#ffe8b0', c3: '#ffb85a' }, 'h86lant', { wp: 'staff', wc: '#ffd86a' })),
+    N('warp5', 'warp', 'น้องจันทร์เสี้ยว', 'แผนที่และวาร์ป', 28, 3, LK('f', 'twin', '#ffe08a', '#ffe6d3', '#4a7bf0', { b: 'still86', c1: '#4a3a8a', c2: '#ffe8b0', c3: '#ffb85a' }, 'h86lant', { wp: 'staff', wc: '#ffd86a' })),
     N('orin', 0, 'โอริน', 'คนเฝ้าโคม', -8, 9, LK('f', 'braid', '#3a2a3c', '#ffe6d3', '#d18a1e', { b: 'lant86', c1: '#c8622a', c2: '#ffe6b0', c3: '#3a4a6a' }, 'h86lant', { wp: 'staff', wc: '#ffb85a' })),
     N('play86', 0, 'ครูหุ่นเงา', 'นายโรงหนังตะลุง', 44, 28, LK('m', 'afro', '#2a2238', '#70452e', '#ff9a3a', { b: 'fire86', c1: '#4a2f6a', c2: '#ffb86a', c3: '#8af0e0' }, 'h86fox')));
   const Z = (id, zi, n, role, dx, dz, look) => ({ id, n, role, x: ZONES[zi].x + dx, z: ZONES[zi].z + dz, look, mg: zi });

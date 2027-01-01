@@ -861,3 +861,9 @@ button:active:not(:disabled),[data-a]:active{filter:brightness(.93)}
 #ar86 u{position:absolute;inset:0;background:#05061a;opacity:0;pointer-events:none;transition:opacity .22s}
 #ar86.fd u{opacity:1}
 #ar86.out{opacity:0;pointer-events:none;transition:opacity .8s}
+/* VER 87 หน้าต่างอ่านเควส */
+#md .bk:has(.jrd){width:min(560px,100%);height:auto}
+.jrd{color:var(--ink2);font:500 16px/1.55 var(--f)}.jrd header{display:flex;gap:12px;align-items:center}.jrd header>img,.jrd header>.qi{flex:none}.jrd h3{margin:0;font:800 21px/1.3 var(--f);color:#4a2f86}.jrd .qtw{display:inline-block;margin:0 0 3px;padding:1px 10px;border-radius:9px;background:#5a2a92;color:#fff3d0;font:700 13px/1.5 var(--f);font-style:normal}
+.jrd p{margin:10px 0}.jrd .jrs{padding:8px 12px;border-radius:10px;background:#ffe9b0;color:#4a2814}.jrd dl{display:grid;grid-template-columns:auto 1fr;gap:5px 16px;margin:12px 0}.jrd dt{color:#7a5a3a}.jrd dd{margin:0;font-weight:700}
+.jrd footer{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}.jrd footer button{flex:1 1 150px;min-height:46px}.jrd footer button:first-child{flex-basis:100%}
+#qt u{cursor:pointer}
