@@ -5642,5 +5642,5 @@ const Art = (() => {
   })();
 /*/NGART*/
 /*/NGART*/
-  return { NG, ...PETX, wtm, eyeIcon, cols: id => BA[id] ? 6 : 3, rows: id => BA[id] ? 2 : 1, mk, sh, rng, CW, CH, drawChar, charSheet, pose, charJob, mobJob, mobSheet, tex, signs, signs2, signs3, flora, decals, lanternTex, circle, fx, skillIcon, itemIcon, fishArt, dishArt, rodArt, glyph, still, mount, mountIcon, RS, wfOf, SY, wsheet, wproj, WFC, WXN: t => WX[t]?.length || 0, wform: (cx, ...a) => { g = cx; wform(...a); }, weapon: (cx, ...a) => { g = cx; weapon(...a); } };
+  return { mbHas: k => !!mbK[k], mbPut: (k, c) => mbK[k] ||= c, mbClr: () => { for (const k in mbK) delete mbK[k]; }, NG, ...PETX, wtm, eyeIcon, cols: id => BA[id] ? 6 : 3, rows: id => BA[id] ? 2 : 1, mk, sh, rng, CW, CH, drawChar, charSheet, pose, charJob, mobJob, mobSheet, tex, signs, signs2, signs3, flora, decals, lanternTex, circle, fx, skillIcon, itemIcon, fishArt, dishArt, rodArt, glyph, still, mount, mountIcon, RS, wfOf, SY, wsheet, wproj, WFC, WXN: t => WX[t]?.length || 0, wform: (cx, ...a) => { g = cx; wform(...a); }, weapon: (cx, ...a) => { g = cx; weapon(...a); } };
 })();
