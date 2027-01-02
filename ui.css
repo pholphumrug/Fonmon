@@ -868,3 +868,5 @@ button:active:not(:disabled),[data-a]:active{filter:brightness(.93)}
 .jrd p{margin:10px 0}.jrd .jrs{padding:8px 12px;border-radius:10px;background:#ffe9b0;color:#4a2814}.jrd dl{display:grid;grid-template-columns:auto 1fr;gap:5px 16px;margin:12px 0}.jrd dt{color:#7a5a3a}.jrd dd{margin:0;font-weight:700}
 .jrd footer{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}.jrd footer button{flex:1 1 150px;min-height:46px}.jrd footer button:first-child{flex-basis:100%}
 #qt u{cursor:pointer}
+
+#qt .evq:hover b,#qt .evq:focus b{color:var(--c)}
